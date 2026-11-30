@@ -1018,6 +1018,7 @@ guía donde aparece. Coste muy bajo.
 
 | Fecha | Qué se hizo |
 |---|---|
+| 2026-11-30 | Pie del resumen en audio (pedido por el usuario, igual que en Tech Spider): queda solo «(conversación generada con NotebookLM)» en Bedrock, CodeArtifact y SageMaker AI (sus dos audios). |
 | 2026-11-27 | **Cola de estudio** (pedida por el usuario, a la vez que en Tech Spider): `assets/cola-boton.js` en las 177 guías y la plantilla, `cola.html` + `assets/cola.js`, enlace «Cola» en Mi estudio en las 190 páginas, helpers `leerCola/ordenCola/posicionEnCola/ponerEnCola` en `datos.js`, clave `cola` sincronizada en `cuenta.js`, aviso legal, `cuenta.html` y `CLAUDE.md`. Lógica probada en Node; sin probar en navegador. |
 | 2026-11-27 | **SageMaker AI con dos audios** (pedido por el usuario): el recurso `cbb9ef18-…` («(1/2)») pasa a ser el principal y el anterior («(2/2)») va bajo "A fondo". |
 | 2026-11-24 | **Audio de SageMaker AI desde Kopi** (pedido por el usuario): recurso `6d1eeddd-3dc2-4b61-a3d4-b3c7a200f188` (AUDIO, «Amazon SageMaker AI», comprobado en la API pública) antes de "Qué es", `audio-kopi.js` y `"audio": true`. |
