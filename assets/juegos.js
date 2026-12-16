@@ -66,16 +66,12 @@
 
   // ── Almacenamiento ──────────────────────────────────────────
   function leer() {
-    try {
-      const a = JSON.parse(localStorage.getItem(CLAVE) || '{}');
-      return a && typeof a === 'object' ? { nombre: '', tablas: {}, ...a } : { nombre: '', tablas: {} };
-    } catch {
-      return { nombre: '', tablas: {} };
-    }
+    const a = window.AwsDatos.leerDeCuenta(CLAVE);
+    return a && typeof a === 'object' ? { nombre: '', tablas: {}, ...JSON.parse(JSON.stringify(a)) } : { nombre: '', tablas: {} };
   }
 
   function escribir(a) {
-    try { localStorage.setItem(CLAVE, JSON.stringify(a)); } catch { /* sin almacenamiento: no se guarda */ }
+    window.AwsDatos.escribirEnCuenta(CLAVE, a);
   }
 
   const claveTabla = (juego, tablero, dificil) => `${juego}|${tablero}|${dificil ? 1 : 0}`;

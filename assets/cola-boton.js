@@ -39,6 +39,11 @@
     D.ponerEnCola(id, !D.posicionEnCola(id));
     pintar();
   });
+  // La cola es progreso: el botón solo aparece con la cuenta Kopi lista.
+  btn.hidden = true;
+  const segunCuenta = () => { btn.hidden = !D.puede(); pintar(); };
+  D.cargar().catch(() => null).then(segunCuenta);
+  if (window.KopiCuenta) window.KopiCuenta.alCambiar(segunCuenta);
   // Lo que llega de la cuenta Kopi o de otra pestaña puede mover la posición.
   document.addEventListener('aws:sincronizado', pintar);
   window.addEventListener('storage', (ev) => { if (ev.key === D.claveCola) pintar(); });

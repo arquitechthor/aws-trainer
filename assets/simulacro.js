@@ -47,17 +47,12 @@
 
   // ── Almacenamiento ────────────────────────────────────────────────────────────────────
   function leerGuardado() {
-    try {
-      const d = JSON.parse(localStorage.getItem(CLAVE) || '{}');
-      return d && typeof d === 'object' ? { ultima: d.ultima || null, intentos: Array.isArray(d.intentos) ? d.intentos : [] } : { ultima: null, intentos: [] };
-    } catch {
-      return { ultima: null, intentos: [] };
-    }
+    const d = window.AwsDatos.leerDeCuenta(CLAVE);
+    return d && typeof d === 'object' ? { ultima: d.ultima || null, intentos: Array.isArray(d.intentos) ? [...d.intentos] : [] } : { ultima: null, intentos: [] };
   }
 
   function escribirGuardado(d) {
-    try { localStorage.setItem(CLAVE, JSON.stringify(d)); } catch { /* sin almacenamiento */ }
-    window.AwsDatos.avisarGuardado('simulacros');
+    window.AwsDatos.escribirEnCuenta(CLAVE, d);
   }
 
   // ── Utilidades ────────────────────────────────────────────────────────────────────────
@@ -583,6 +578,8 @@
 
   // ── Inicio ────────────────────────────────────────────────────────────────────────────
   async function iniciar() {
+    await window.AwsDatos.cargar().catch(() => null);
+    if (!window.AwsDatos.exigirCuenta('hacer simulacros y guardar tus resultados')) return;
     try {
       datos = await cargar();
       if (window.AwsSiglas) glosario = await window.AwsSiglas.cargarGlosario().catch(() => null);

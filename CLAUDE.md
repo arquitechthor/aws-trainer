@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Repository context
 
 `aws-trainer` is one of the independent git repos in the `kopi/` workspace (see
-`../CLAUDE.md`). Its only (optional) runtime dependency on the shared Kopi AWS backend is saving
+`../CLAUDE.md`). Its only runtime dependency on the shared Kopi AWS backend is saving
 study progress in the user's Kopi account (`assets/cuenta.js`, below); otherwise it is a
 static study site for AWS certifications, published with **GitHub Pages** from `main` / root
 at `https://arquitechthor.github.io/aws-trainer/`. Every push to `main` redeploys it (no
@@ -14,6 +14,29 @@ workflow file; Pages builds the branch directly, and `.nojekyll` makes it serve 
 **Read `PLAN.md` first.** It is the source of truth for phases, decisions and the next step
 ("Estado actual"). Update it (tick tasks, "Estado actual", "Registro de sesiones") at the end
 of every work session so work can be resumed at any time.
+
+## Progress requires the Kopi account (shared `assets/cuenta.js`)
+
+Since 2026-12-16 **all progress and every evaluation require the user's Kopi account** (user's decision): without a
+session — or with an account still pending admin approval — everything can be read, but quizzes, exercises,
+simulacros, practice, games, queue, "read" marks and self-assessment show the "Entra con tu cuenta Kopi" notice
+instead. Progress is **not** stored in the browser any more: `assets/cuenta.js` loads it from the account into
+memory (`GET /study/{site}/progress`) and saves every change straight to it (`PUT`, grouping changes ~0.8 s apart,
+`keepalive` on `pagehide`; the server merges per key, newest wins). Old local progress keys are deleted on load
+(discarded on purpose). Only device preferences (voice, map view, game settings…) stay in `localStorage`.
+
+- `assets/cuenta.js` and `assets/pagina-cuenta.js` are **identical in every study site** (aws-trainer, tech-trainer,
+  ai-trainer, english-trainer, italian-trainer): never edit them in one repo only. A site only declares
+  `window.KOPI_SITIO` (`site` id in the API, `nombre`, `claves` = API name → key the site asks for, optional `ajenas`
+  read-only keys of another site, `clavesAntiguas` to delete, `eventoSincronizado`) **before** loading `cuenta.js`.
+- API of `window.KopiCuenta` (alias `SpiderCuenta`): `listo` (promise: progress loaded or no session), `puede()`,
+  `leer(clave)`, `escribir(clave, valor)`, `aviso(que)` (HTML of the notice), `cargar()`, `entrar()`, `salir()`,
+  `borrarRemoto()`, `alCambiar(fn)`. The site's data loader awaits `listo` inside its `cargar()`, so anything
+  rendered after it reads the account's progress synchronously.
+- A new study site needs: its id added to `STUDY_SITES` of the three `kopi-study` Lambdas and its `cuenta.html`
+  to the callback/logout URLs of the Cognito App Client `kopi-study-client` (see
+  `../kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`), then copy both files and declare
+  `KOPI_SITIO`. Policy "Progreso solo con cuenta Kopi" in `../kopi-docs/politicas.md`.
 
 ## Stack and layout
 
@@ -45,27 +68,23 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
   old local file `assets/audios/s3.m4a`. CodeArtifact and Bedrock have one from Kopi; SageMaker AI has two (part 1/2 before "Qué es", part 2/2 right under the "A fondo" heading; `audio-kopi.js` mounts every `.audio-recurso` on the page); the other audios in that Kopi
   topic are about the retired SAP-C02, so they are not used (S3 so far; it also has a "Números interesantes" section of `.numero-ficha` cards). Certifications with
   `estado: "guia-pendiente"` are shown as cards only, never as filter chips.
-- Study progress lives in the browser (and optionally in the Kopi account, see below): `AwsDatos.leerProgreso()/guardarProgreso()` store, per service
-  in `localStorage` (`apuntes-aws.progreso`), the correct answers and the `fallos` (questions whose
+- Study progress lives in the Kopi account (see "Progress requires the Kopi account"): `AwsDatos.leerProgreso()/guardarProgreso()` store, per service
+  in `apuntes-aws.progreso`, the correct answers and the `fallos` (questions whose
   last attempt was wrong, i.e. the review queue). `assets/preguntas.js` writes it from both the
   guides and the simulacro; a published service whose questions are all answered correctly shows
   as "Finalizado" in the catalog. It is derived in the browser, never stored in `servicios.json`.
-- **Optional Kopi account** (same as Tech Trainer, whose `docs/PLAN.md` 4.5.1 is the reference):
-  `assets/cuenta.js` (copied from `../tech-trainer/assets/cuenta.js`; only the `SITIO` block
-  differs, keep the rest identical), `cuenta.html` (OAuth redirect URI and account page) and
-  `assets/pagina-cuenta.js`. Login with Cognito's managed login page (Authorization Code + PKCE, no
-  library); backend `/study/aws-cert-study/progress` (site id kept from the old repo name) in `../../kopi/kopi-media-admin`, whose App Client
-  and authorizer are **only** for these routes. Synced keys: `apuntes-aws.progreso`,
-  `apuntes-aws.simulacros` (intentos are merged on the first sync) and `apuntes-aws.cola`; whoever writes them must call
-  `AwsDatos.avisarGuardado('progreso'|'simulacros'|'cola')` afterwards; `aws:sincronizado` repaints the catalog
-  and Mi progreso. Session in `kopi.estudio.sesion`, shared with Tech Trainer (same origin). Every page
-  that loads `datos.js` loads `cuenta.js` right after it (all pages do, including `aviso-legal.html` and
-  `clasificacion.html`): `cuenta.js` adds the nav link to `cuenta.html` ("Guardar progreso" / "Mi
-  cuenta") at the end of the "Mi estudio" submenu (the one marked `data-cuenta-destino`). Since
+- **Kopi account** (see "Progress requires the Kopi account"): `datos.js` declares `KOPI_SITIO` (site
+  `aws-cert-study`, id kept from the old repo name; keys `apuntes-aws.progreso`, `.simulacros`, `.cola`,
+  `.clasificacion`, `.arquitecto`) and exposes `AwsDatos.leerDeCuenta/escribirEnCuenta/puede/avisoCuenta` and
+  `exigirCuenta(que)`, which the evaluation pages (simulacro, Memoria, Empareja, Arquitecto, clasificación, Mi
+  progreso, cola) call after `cargar()`: without the account it keeps the page header, hides the rest and shows
+  the notice (and reloads once the account is ready). Guide quizzes (`quiz.js`) show the notice inline; the
+  "Añadir a la cola" button (`cola-boton.js`) is hidden. Game settings (`apuntes-aws.memoria`, `.empareja`) and
+  reading prefs (`.lectura`) stay in `localStorage`. `cuenta.html` is the OAuth redirect URI; `cuenta.js` adds the
+  nav link ("Entrar" / "Mi cuenta") at the end of the "Mi estudio" submenu (`data-cuenta-destino`). Since
   2026-11-20 the nav is: Inicio · Catálogo · Conceptos ▾ (AIF-C01) · Juegos ▾ · Mi estudio ▾ (Simulacro, Mi
-  progreso, Cola, Guardar progreso) · Arquitechthor; there is no "Certificaciones" link. The nav stays compact (13px, smaller
-  gaps, `nowrap`) between 761 and 1040px in `styles.css`. Disabled while `CONFIG.dominio`/`clientId`
-  are empty.
+  progreso, Cola, Entrar) · Arquitechthor. The nav stays compact (13px, smaller gaps, `nowrap`) between 761 and
+  1040px in `styles.css`.
 - **Study queue** (same as Tech Trainer): `apuntes-aws.cola` (`{ id: "<ISO date-time added>" }`), helpers
   `AwsDatos.leerCola/ordenCola/posicionEnCola/ponerEnCola`. `assets/cola-boton.js` (loaded right after `lectura.js` in
   every guide and the template) adds "＋ Añadir a la cola" to the "Escuchar la guía" row (shows the position once
@@ -78,7 +97,7 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
   loads it before `quiz.js`.
 - `simulacro.html` + `assets/simulacro.js`: practice exam per certification (questions spread by
   domain weight, full/half/quick length with the real exam's time, flag for review, grading by
-  domain, history in `localStorage` `apuntes-aws.simulacros`) and the review of failed questions
+  domain, history in the Kopi account (`apuntes-aws.simulacros`)) and the review of failed questions
   (`?repaso=1[&cert=]`). The simulacro also loads, **read-only**, AI Trainer questions tagged with the
   certification (`"certificaciones"` + `"dominio"`, same format) from the topics listed per certification in
   `data/spider.json` (`raiz` is `../ai-trainer/`, same origin; first used for AIF-C01's concepts; until 2026-12-16 those topics lived in Tech Trainer):

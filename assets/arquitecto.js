@@ -56,18 +56,12 @@
 
   // ── Configuración <-> URL y localStorage ────────────────────
   function leerAlmacen() {
-    try {
-      const a = JSON.parse(localStorage.getItem(CLAVE) || '{}');
-      return a && typeof a === 'object' ? a : {};
-    } catch {
-      return {};
-    }
+    const a = window.AwsDatos.leerDeCuenta(CLAVE);
+    return a && typeof a === 'object' ? a : {};
   }
 
   function guardarAlmacen() {
-    try {
-      localStorage.setItem(CLAVE, JSON.stringify({ config, resueltos: [...resueltos] }));
-    } catch { /* sin almacenamiento: no se guarda */ }
+    window.AwsDatos.escribirEnCuenta(CLAVE, { config, resueltos: [...resueltos] });
   }
 
   function certsUsadas() {
@@ -628,6 +622,7 @@
     json('data/escenarios.json'),
     window.AwsSiglas ? window.AwsSiglas.cargarGlosario().catch(() => null) : null,
   ]).then(([d, e, g]) => {
+    if (!window.AwsDatos.exigirCuenta('resolver escenarios y guardar los que resuelves')) return;
     datos = d;
     escenarios = e.escenarios;
     glosario = g;

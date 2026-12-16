@@ -7,6 +7,24 @@
 (function () {
   const RAIZ = new URL('../', document.currentScript.src);
 
+  // Progreso en la cuenta Kopi (assets/cuenta.js, fichero común a todas las webs de estudio): sin cuenta se
+  // puede leer todo, pero no evaluarse ni guardar nada. Las preferencias (configuración de los juegos, voz)
+  // siguen en el navegador.
+  window.KOPI_SITIO = {
+    site: 'aws-cert-study',             // {site} de la API (STUDY_SITES en kopi-media-admin); id histórico, no cambiar
+    nombre: 'AWS Trainer',
+    claves: {
+      progreso: 'apuntes-aws.progreso',
+      simulacros: 'apuntes-aws.simulacros',
+      cola: 'apuntes-aws.cola',
+      clasificacion: 'apuntes-aws.clasificacion',
+      arquitecto: 'apuntes-aws.arquitecto',
+    },
+    clavesAntiguas: ['apuntes-aws.sincronizacion'],
+    eventoSincronizado: 'aws:sincronizado',
+  };
+  const cuenta = () => window.KopiCuenta;
+
   let cache = null;
 
   function url(ruta) {
@@ -21,10 +39,13 @@
 
   function cargar() {
     if (!cache) {
+      // Se espera también al progreso de la cuenta Kopi: después de cargar(), leerProgreso() ya lo tiene.
+      const listo = cuenta() ? cuenta().listo.catch(() => null) : Promise.resolve();
       cache = Promise.all([
         json('data/servicios.json'),
         json('data/categorias.json'),
         json('data/certificaciones.json'),
+        listo,
       ]).then(([servicios, categorias, certificaciones]) => ({
         servicios,
         categorias,
@@ -78,7 +99,7 @@
   }
 
   /**
-   * Progreso de estudio, solo en el localStorage del navegador (ver aviso legal, privacidad):
+   * Progreso de estudio, en la cuenta Kopi (assets/cuenta.js; ver aviso legal, privacidad):
    * { "<idServicio>": { "aciertos": ["<idPregunta>", …], "fallos": [...], "total": 12, "finalizado": "2026-09-26" } }.
    * Un servicio está finalizado cuando se han acertado todas sus preguntas al menos una vez.
    * "fallos" (opcional) son las preguntas cuyo último intento fue incorrecto: las que salen en el
@@ -86,29 +107,64 @@
    */
   const CLAVE_PROGRESO = 'apuntes-aws.progreso';
 
-  function leerProgreso() {
-    try {
-      const datos = JSON.parse(localStorage.getItem(CLAVE_PROGRESO) || '{}');
-      return datos && typeof datos === 'object' ? datos : {};
-    } catch {
-      return {};
+  /** Valor de una clave de progreso de la cuenta Kopi (o `porDefecto` si no hay o no hay sesión). */
+  function leerDeCuenta(clave, porDefecto = {}) {
+    const v = cuenta() ? cuenta().leer(clave) : null;
+    return v ?? porDefecto;
+  }
+
+  /** Guarda una clave de progreso en la cuenta Kopi; false si no se puede (sin sesión aprobada). */
+  function escribirEnCuenta(clave, valor) {
+    const ok = Boolean(cuenta() && cuenta().escribir(clave, valor ?? null));
+    if (ok) document.dispatchEvent(new CustomEvent('aws:guardado', { detail: clave }));
+    return ok;
+  }
+
+  /** Se puede evaluar y guardar progreso: sesión Kopi aprobada y progreso cargado. */
+  const puede = () => Boolean(cuenta() && cuenta().puede());
+  const avisoCuenta = (que) => (cuenta() ? cuenta().aviso(que) : '');
+
+  /**
+   * Para las páginas que son evaluación o progreso (simulacro, juegos, clasificación, Mi progreso, cola): sin
+   * cuenta, deja la cabecera de la página, oculta el resto y pone el aviso de entrar. Devuelve si se puede seguir.
+   * Cuando la cuenta queda lista (p. ej. tras entrar en otra pestaña), recarga la página.
+   */
+  function exigirCuenta(que = 'evaluarte y guardar tu progreso') {
+    if (puede()) return true;
+    const main = document.querySelector('main');
+    const cab = main && main.querySelector('.section-head');
+    let caja = document.getElementById('kopi-aviso-pagina');
+    if (cab && !caja) {
+      for (let n = cab.nextElementSibling; n; n = n.nextElementSibling) n.hidden = true;
+      for (let s = cab.closest('section, header')?.nextElementSibling; s; s = s.nextElementSibling) s.hidden = true;
+      caja = document.createElement('div');
+      caja.id = 'kopi-aviso-pagina';
+      cab.after(caja);
     }
+    if (caja) caja.innerHTML = avisoCuenta(que);
+    if (cuenta() && !exigirCuenta.escuchando) {
+      exigirCuenta.escuchando = true;
+      cuenta().alCambiar((i) => {
+        if (i.puede) location.reload();
+        else if (caja) caja.innerHTML = avisoCuenta(que);
+      });
+    }
+    return false;
   }
 
   function guardarProgreso(id, entrada) {
     const todo = leerProgreso();
     if (entrada) todo[id] = entrada; else delete todo[id];
-    try { localStorage.setItem(CLAVE_PROGRESO, JSON.stringify(todo)); } catch { /* sin almacenamiento: no se guarda */ }
-    avisarGuardado('progreso');
+    escribirEnCuenta(CLAVE_PROGRESO, todo);
   }
 
-  /**
-   * Aviso para assets/cuenta.js (cuenta Kopi opcional): quien escribe "progreso", "simulacros" o "cola"
-   * en localStorage lo llama después, y cuenta.js sube el cambio a la cuenta si hay sesión.
-   */
-  function avisarGuardado(clave) {
-    document.dispatchEvent(new CustomEvent('aws:guardado', { detail: clave }));
+  function leerProgreso() {
+    const datos = leerDeCuenta(CLAVE_PROGRESO);
+    return datos && typeof datos === 'object' ? { ...datos } : {};
   }
+
+  /** Compatibilidad: antes avisaba a cuenta.js de un cambio en localStorage; ahora se guarda directamente. */
+  function avisarGuardado() {}
 
   function estaFinalizado(id, progreso = leerProgreso()) {
     return Boolean(progreso[id] && progreso[id].finalizado);
@@ -123,12 +179,8 @@
   const CLAVE_COLA = 'apuntes-aws.cola';
 
   function leerCola() {
-    try {
-      const cola = JSON.parse(localStorage.getItem(CLAVE_COLA) || '{}');
-      return cola && typeof cola === 'object' && !Array.isArray(cola) ? cola : {};
-    } catch {
-      return {};
-    }
+    const cola = leerDeCuenta(CLAVE_COLA);
+    return cola && typeof cola === 'object' && !Array.isArray(cola) ? { ...cola } : {};
   }
 
   /** Ids de la cola en orden: primero el que lleva más tiempo. */
@@ -146,11 +198,7 @@
     const cola = leerCola();
     if (si && !cola[id]) cola[id] = new Date().toISOString();
     else if (!si) delete cola[id];
-    try {
-      if (Object.keys(cola).length) localStorage.setItem(CLAVE_COLA, JSON.stringify(cola));
-      else localStorage.removeItem(CLAVE_COLA);
-    } catch { /* sin almacenamiento: no se guarda */ }
-    avisarGuardado('cola');
+    escribirEnCuenta(CLAVE_COLA, Object.keys(cola).length ? cola : null);
   }
 
   function urlCatalogo(params) {
@@ -165,5 +213,6 @@
 
   window.AwsDatos = { url, json, cargar, esc, urlServicio, iconoServicio, iconoCategoria, categoriaHtml, urlCatalogo, urlDocumentacion,
     leerProgreso, guardarProgreso, estaFinalizado, formatoFecha, avisarGuardado,
-    leerCola, ordenCola, posicionEnCola, ponerEnCola, claveCola: CLAVE_COLA };
+    leerCola, ordenCola, posicionEnCola, ponerEnCola, claveCola: CLAVE_COLA,
+    leerDeCuenta, escribirEnCuenta, puede, avisoCuenta, exigirCuenta };
 })();

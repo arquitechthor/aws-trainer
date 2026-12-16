@@ -940,3 +940,12 @@ svg.resaltando .enlace:not(.resalta) { opacity: 0.25; }
 .cola-acciones { flex: none; }
 .cola-vacia p { margin: 0 0 10px; }
 .cola-vacia p:last-child { margin: 0; }
+
+/* ── Aviso de cuenta Kopi (assets/cuenta.js, común a las webs de estudio) ── */
+[hidden] { display: none !important; }
+.kopi-aviso { border: 1px dashed var(--border-strong, var(--border)); border-radius: var(--radius, 12px); padding: 14px 18px; background: var(--surface); margin: 8px 0; }
+.kopi-aviso p { margin: 0 0 8px; }
+.kopi-aviso p:last-child { margin-bottom: 0; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.kopi-aviso-mas { font-size: 14px; }
+.cuenta-resumen { font-size: 14.5px; color: var(--text-muted); }
+.btn-texto { background: none; border: none; padding: 0; color: var(--cyan-strong, inherit); text-decoration: underline; cursor: pointer; font: inherit; }

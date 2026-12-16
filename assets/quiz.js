@@ -81,6 +81,19 @@
 
   async function iniciar(cont) {
     const id = cont.dataset.quiz;
+    await window.AwsDatos.cargar().catch(() => null);
+    // Evaluarse exige la cuenta Kopi: sin ella, un aviso; al entrar (o al cargar la cuenta), se pintan las preguntas.
+    if (!window.AwsDatos.puede()) {
+      cont.innerHTML = window.AwsDatos.avisoCuenta('evaluarte y guardar tu progreso');
+      if (!cont.dataset.esperaCuenta && window.KopiCuenta) {
+        cont.dataset.esperaCuenta = '1';
+        window.KopiCuenta.alCambiar(() => {
+          if (window.AwsDatos.puede() && cont.dataset.esperaCuenta === '1') { cont.dataset.esperaCuenta = '2'; iniciar(cont); }
+          else if (!window.AwsDatos.puede() && cont.dataset.esperaCuenta === '1') cont.innerHTML = window.AwsDatos.avisoCuenta('evaluarte y guardar tu progreso');
+        });
+      }
+      return;
+    }
     try {
       const preguntas = await json(`data/preguntas/${encodeURIComponent(id)}.json`);
       if (window.AwsSiglas) glosario = await window.AwsSiglas.cargarGlosario().catch(() => null);

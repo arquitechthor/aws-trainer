@@ -26,12 +26,8 @@
   }
 
   function simulacros() {
-    try {
-      const d = JSON.parse(localStorage.getItem(CLAVE_SIMULACROS) || '{}');
-      return Array.isArray(d.intentos) ? d.intentos : [];
-    } catch {
-      return [];
-    }
+    const d = window.AwsDatos.leerDeCuenta(CLAVE_SIMULACROS);
+    return Array.isArray(d.intentos) ? d.intentos : [];
   }
 
   /* ── Mi telaraña: AWS en el centro, las categorías alrededor y sus servicios en el anillo exterior ── */
@@ -189,6 +185,8 @@
   });
 
   async function iniciar() {
+    await window.AwsDatos.cargar().catch(() => null);
+    if (!window.AwsDatos.exigirCuenta('ver tu progreso')) return;
     const datos = await cargar();
     const publicados = datos.servicios.filter((s) => s.estado === 'publicado');
     const bruto = leerProgreso();
@@ -309,13 +307,8 @@
         return;
       }
       clearTimeout(armado);
-      try {
-        localStorage.removeItem(CLAVE_PROGRESO);
-        localStorage.removeItem(CLAVE_SIMULACROS);
-      } catch { /* sin almacenamiento */ }
-      // Con cuenta Kopi, el borrado también se sincroniza (gana el cambio más reciente).
-      window.AwsDatos.avisarGuardado('progreso');
-      window.AwsDatos.avisarGuardado('simulacros');
+      window.AwsDatos.escribirEnCuenta(CLAVE_PROGRESO, null);
+      window.AwsDatos.escribirEnCuenta(CLAVE_SIMULACROS, null);
       iniciar();
     });
   }

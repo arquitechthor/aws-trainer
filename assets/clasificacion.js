@@ -43,5 +43,7 @@
 
   selNivel.addEventListener('change', pintar);
   chkDificil.addEventListener('change', pintar);
-  pintar();
+  window.AwsDatos.cargar().catch(() => null).then(() => {
+    if (window.AwsDatos.exigirCuenta('ver tu clasificación')) pintar();
+  });
 })();

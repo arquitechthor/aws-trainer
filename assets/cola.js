@@ -35,6 +35,10 @@
   }
 
   function pintar() {
+    if (!D.puede()) {
+      cont.innerHTML = D.avisoCuenta('guardar tu cola de estudio');
+      return;
+    }
     const cola = D.leerCola();
     const ids = D.ordenCola(cola);
     if (!ids.length) {
@@ -83,6 +87,7 @@
   });
 
   document.addEventListener('aws:sincronizado', pintar);
+  if (window.KopiCuenta) window.KopiCuenta.alCambiar(pintar);
   window.addEventListener('storage', (ev) => { if (ev.key === D.claveCola || ev.key === 'apuntes-aws.progreso') pintar(); });
   pintar();
 })();

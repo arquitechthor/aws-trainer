@@ -369,6 +369,7 @@
   }
 
   cargar().then((d) => {
+    if (!window.AwsDatos.exigirCuenta('jugar y guardar tus tiempos')) return;
     datos = d;
     leerConfig();
     renderControles();
