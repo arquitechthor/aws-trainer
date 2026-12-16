@@ -1018,6 +1018,7 @@ guía donde aparece. Coste muy bajo.
 
 | Fecha | Qué se hizo |
 |---|---|
+| 2026-12-16 | **Los conceptos de IA de AIF-C01 se leen de AI Trainer** (las fichas de IA salieron de Tech Trainer a su propio repo, `ai-trainer`): `data/spider.json` (`raiz: ../ai-trainer/`), `conceptos-aif-c01.html` (enlaces y textos), `scripts/generar_conceptos.py` y textos del simulacro. Pie con AI Trainer, English Trainer e Italian Trainer. |
 | 2026-11-30 | Pie del resumen en audio (pedido por el usuario, igual que en Tech Trainer): queda solo «(conversación generada con NotebookLM)» en Bedrock, CodeArtifact y SageMaker AI (sus dos audios). |
 | 2026-11-27 | **Cola de estudio** (pedida por el usuario, a la vez que en Tech Trainer): `assets/cola-boton.js` en las 177 guías y la plantilla, `cola.html` + `assets/cola.js`, enlace «Cola» en Mi estudio en las 190 páginas, helpers `leerCola/ordenCola/posicionEnCola/ponerEnCola` en `datos.js`, clave `cola` sincronizada en `cuenta.js`, aviso legal, `cuenta.html` y `CLAUDE.md`. Lógica probada en Node; sin probar en navegador. |
 | 2026-11-27 | **SageMaker AI con dos audios** (pedido por el usuario): el recurso `cbb9ef18-…` («(1/2)») pasa a ser el principal y el anterior («(2/2)») va bajo "A fondo". |

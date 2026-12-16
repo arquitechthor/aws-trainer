@@ -21,7 +21,7 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
 `kopi-web`, whose palette and base components were copied into `styles.css`).
 
 - Every page shares the same `<nav>` and closing footer line (`.footer-sitios`: Kopi Tools ·
-  AWS Trainer · Tech Trainer · Kopi Chess · Prompt Quest · Arquitechthor) as `kopi-web` and the personal site ("Inicio" first, "Arquitechthor" last, no
+  AWS Trainer · Tech Trainer · AI Trainer · English Trainer · Italian Trainer · Kopi Chess · Prompt Quest · Arquitechthor) as `kopi-web` and the personal site ("Inicio" first, "Arquitechthor" last, no
   call-to-action button, active link via `aria-current` set by `assets/nav.js`): policy "Mismo
   menú y pie en las tres webs" in `../kopi-docs/politicas.md`. The catalog search also matches
   each service's `frase` (name matches are listed first).
@@ -79,17 +79,17 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
 - `simulacro.html` + `assets/simulacro.js`: practice exam per certification (questions spread by
   domain weight, full/half/quick length with the real exam's time, flag for review, grading by
   domain, history in `localStorage` `apuntes-aws.simulacros`) and the review of failed questions
-  (`?repaso=1[&cert=]`). The simulacro also loads, **read-only**, Tech Trainer questions tagged with the
+  (`?repaso=1[&cert=]`). The simulacro also loads, **read-only**, AI Trainer questions tagged with the
   certification (`"certificaciones"` + `"dominio"`, same format) from the topics listed per certification in
-  `data/spider.json` (`raiz` is `../tech-trainer/`, same origin; first used for AIF-C01's concepts):
+  `data/spider.json` (`raiz` is `../ai-trainer/`, same origin; first used for AIF-C01's concepts; until 2026-12-16 those topics lived in Tech Trainer):
   they carry `externo`, are never written to `apuntes-aws.progreso` (so the failed-questions review never
-  brings them) and their correction links to the Tech Trainer ficha. When Tech Trainer tags a new topic for a
+  brings them) and their correction links to the AI Trainer ficha. When AI Trainer tags a new topic for a
   certification, add it to `data/spider.json`. Locally, serving only this repo, those fetches fail and the
   simulacro just has fewer questions; to test them, serve the parent folder and open `/aws-trainer/`.
-  `conceptos-aif-c01.html` ("Conceptos › AIF-C01" in the nav) lists those Tech Trainer fichas in the blocks of
+  `conceptos-aif-c01.html` ("Conceptos › AIF-C01" in the nav) lists those AI Trainer fichas in the blocks of
   `guias` in `data/spider.json`, with each ficha's name, `frase` and AIF-C01 question count taken from
-  `../tech-trainer`: never edit the cards by hand, run `python scripts/generar_conceptos.py --escribir`
-  after changing `data/spider.json` or when Tech Trainer publishes, renames or tags a topic (it fails if a
+  `../ai-trainer`: never edit the cards by hand, run `python scripts/generar_conceptos.py --escribir`
+  after changing `data/spider.json` or when AI Trainer publishes, renames or tags a topic (it fails if a
   topic is unpublished, untagged, or missing from either list, and marks the acronyms of the page).
   `progreso.html` + `assets/progreso.js`: "Mi progreso" summary (noindex),
   including **Mi telaraña de AWS** (`#mi-telarana`, `?cat=<categoria>`): every published service by
