@@ -25,7 +25,7 @@
       return;
     }
 
-    document.title = `${s.nombre} — Próximamente — Apuntes AWS`;
+    document.title = `${s.nombre} — Próximamente — AWS Trainer`;
     const cat = d.categoriaPorId.get(s.categoria);
     const adicionales = (s.categoriasAdicionales || []).map((c) => d.categoriaPorId.get(c)).filter(Boolean);
     const certs = s.certificaciones.map((c) => d.certPorCodigo.get(c)).filter(Boolean);

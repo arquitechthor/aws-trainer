@@ -1,7 +1,7 @@
-# Plan de trabajo: aws-cert-study
+# Plan de trabajo: aws-trainer
 
 Web pública y estática con apuntes de estudio de servicios de AWS para certificaciones,
-servida con GitHub Pages en `https://arquitechthor.github.io/aws-cert-study/`.
+servida con GitHub Pages en `https://arquitechthor.github.io/aws-trainer/`.
 
 Este fichero sirve para **retomar el trabajo en cualquier momento**: antes de empezar una
 sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "Próximo paso".
@@ -15,7 +15,7 @@ sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "
   pulsarlo la quita) y página `cola.html` (Mi estudio › Cola, noindex) con los servicios del primero añadido al
   último, la fecha en que se añadió cada uno, cómo va su cuestionario y "Quitar". Clave `apuntes-aws.cola`
   (`{ id: fecha ISO }`), sincronizada con la cuenta Kopi (el backend acepta claves nuevas sin cambios). Igual en
-  Tech Spider (`spider.cola`); las dos colas son independientes.
+  Tech Trainer (`spider.cola`); las dos colas son independientes.
 - **SageMaker AI, servicio clave (24/11/2026, pedido por el usuario), sin probar en el navegador:** sección "A
   fondo" centrada en el AIF-C01 (límites de cada opción de inferencia, SageMaker AI frente a Bedrock, gobernanza con
   Model Registry, Model Cards, MLflow y pruebas en sombra, seguridad y costes) y 3 difíciles nuevas (011–013). Al
@@ -41,14 +41,14 @@ sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "
   (4) Tres escenarios avanzados de Arquitecto solo de SAP-C03: `inspeccion-centralizada`,
   `perimetro-datos` y `activo-activo` (17 en total), comprobados en el navegador (ninguna flecha cruza
   un nodo). Glosario: VGW, MPI, ENA, EFA, RGPD, JDK, ARC, BTEQ, CKN, CAK, DHCP.
-- **AIF-C01, conceptos en Tech Spider (19/11/2026), enfoque confirmado por el usuario, sin empezar:** el usuario
+- **AIF-C01, conceptos en Tech Trainer (19/11/2026), enfoque confirmado por el usuario, sin empezar:** el usuario
   propone un menú nuevo "Conceptos" con un submenú "AIF-C01": una ficha que enlaza a las fichas teóricas
-  de IA de Tech Spider (`../arquitechthor-spider/temas/`) y a su evaluación. Recomendación: la teoría y
-  las preguntas viven solo en Tech Spider (mismo formato de pregunta y mismo origen,
+  de IA de Tech Trainer (`../tech-trainer/temas/`) y a su evaluación. Recomendación: la teoría y
+  las preguntas viven solo en Tech Trainer (mismo formato de pregunta y mismo origen,
   `arquitechthor.github.io`); allí cada pregunta útil para AIF lleva además `"certificaciones":
   ["AIF-C01"]` y `"dominio"`, y el simulacro de este sitio las lee en solo lectura de
-  `../arquitechthor-spider/data/preguntas/<tema>.json` (lista de temas en un JSON de aquí). Así no se
-  duplican preguntas y cuentan para el simulacro. **Paso (1) hecho el 20/11/2026:** Tech Spider publica
+  `../tech-trainer/data/preguntas/<tema>.json` (lista de temas en un JSON de aquí). Así no se
+  duplican preguntas y cuentan para el simulacro. **Paso (1) hecho el 20/11/2026:** Tech Trainer publica
   `prompt-engineering`, `rag`, `fine-tuning`, `tokens-context-window`, `hallucinations`, `model-selection` y
   los nodos nuevos `model-evaluation-metrics` y `responsible-ai`, con 83 preguntas etiquetadas
   `"certificaciones": ["AIF-C01"]` y `"dominio"` (mismos nombres de dominio que `data/certificaciones.json`),
@@ -64,29 +64,29 @@ sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "
   fichero local. Los demás audios del tema AWS de Kopi tratan la SAP-C02, ya retirada, y no se usan.
   Para añadir otro: subirlo a un tema de Conocimiento en Kopi Media Admin, copiar el id del recurso al
   `data-kopi` de la guía, poner `"audio": true` en `servicios.json` y ejecutar
-  `python scripts/importar_aws.py` en Tech Spider (allí sale como insignia 🎧). Aviso legal actualizado.
+  `python scripts/importar_aws.py` en Tech Trainer (allí sale como insignia 🎧). Aviso legal actualizado.
 - **Mi telaraña de AWS (11/11/2026, decisión del usuario), publicada:** en Mi progreso (`progreso.html`,
   sección `#mi-telarana`) se dibujan todos los servicios con AWS en el centro, las categorías en el primer
   anillo y sus servicios en el segundo, en verde (finalizado ✓), ámbar (en curso) o gris (sin empezar).
   Una categoría se pone verde cuando están todos finalizados. Al pulsar una categoría se ve de cerca
   (`?cat=<categoria>`) y al pulsar un servicio se abre su guía. `assets/telarana.js` (`AwsTelarana`)
-  está **copiado** de Tech Spider (solo dibuja): un arreglo en el dibujo hay que llevarlo a los dos
-  repos. El catálogo enlaza a ella. Parte del plan conjunto con Tech Spider (su `docs/PLAN.md` 5.6): ahora
+  está **copiado** de Tech Trainer (solo dibuja): un arreglo en el dibujo hay que llevarlo a los dos
+  repos. El catálogo enlaza a ella. Parte del plan conjunto con Tech Trainer (su `docs/PLAN.md` 5.6): ahora
   Spider tiene como nodos `externo` los 177 servicios con estas mismas categorías y lee, sin modificarlo,
   `apuntes-aws.progreso` para marcarlos (aviso legal actualizado en las dos webs). **Si se publica un
   servicio nuevo o cambia una categoría**, hay que ejecutar `python scripts/importar_aws.py` en Tech
   Spider (su validador avisa de los que faltan). Pendiente de que el usuario lo pruebe en producción.
-- **Cuenta Kopi (06/11/2026, decisión del usuario), activa desde el 07/11/2026** (bootstrap hecho y `CONFIG` relleno; falta la prueba real con login, ver la lista en el PLAN de Tech Spider): el progreso
+- **Cuenta Kopi (06/11/2026, decisión del usuario), activa desde el 07/11/2026** (bootstrap hecho y `CONFIG` relleno; falta la prueba real con login, ver la lista en el PLAN de Tech Trainer): el progreso
   (`apuntes-aws.progreso`) y los simulacros (`apuntes-aws.simulacros`) se pueden guardar también en la
-  cuenta Kopi, igual que en Tech Spider (su `docs/PLAN.md` 4.5.1 es la referencia; allí está la lista de
-  pasos para terminarlo). `assets/cuenta.js` (copiado de Tech Spider; solo cambia el bloque `SITIO`),
+  cuenta Kopi, igual que en Tech Trainer (su `docs/PLAN.md` 4.5.1 es la referencia; allí está la lista de
+  pasos para terminarlo). `assets/cuenta.js` (copiado de Tech Trainer; solo cambia el bloque `SITIO`),
   `cuenta.html` + `assets/pagina-cuenta.js`, aviso en Mi progreso, aviso legal. Desactivado mientras
   `CONFIG.dominio` y `CONFIG.clientId` estén vacíos en `assets/cuenta.js`: se rellenan con lo que imprime
-  `kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`. Sesión compartida con Tech Spider
+  `kopi-media-admin/documentation/scripts/bootstrap-study-progress.ps1`. Sesión compartida con Tech Trainer
   (`kopi.estudio.sesion`). Probado con `fetch` simulado (unión de progreso e intentos de simulacro,
   subida tras guardar); falta la prueba real.
 - **Lectura en voz alta (04/11/2026, pedido por el usuario):** botón "🔊 Escuchar la guía" al final de la
-  cabecera de cada guía (`assets/lectura.js`, copiado y adaptado de Tech Spider). Web Speech API del
+  cabecera de cada guía (`assets/lectura.js`, copiado y adaptado de Tech Trainer). Web Speech API del
   navegador: gratis, sin librerías ni peticiones propias. Lee nombre, "En una frase" y el texto por bloques
   frase a frase con resaltado; se salta `<pre>`, el audio de NotebookLM, "Preguntas de práctica",
   "Fuentes" y `[data-sin-lectura]`. Barra fija (anterior/pausar/siguiente/parar, velocidad, voz en español
@@ -153,17 +153,17 @@ sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "
   `max_tokens`, inferencia entre regiones y SCP, gobierno multicuenta con guardrails obligatorios, acceso
   privado, diseño de RAG y opciones de consumo) y 5 preguntas difíciles de SAP-C03, una por dominio.
 - **Próximo paso (siguiente sesión):** seguir con el enfoque de AIF-C01 ya confirmado (ver "AIF-C01,
-  conceptos en Tech Spider" arriba): (1) ~~escribir en Tech Spider los temas que faltaban~~ (hecho el
+  conceptos en Tech Trainer" arriba): (1) ~~escribir en Tech Trainer los temas que faltaban~~ (hecho el
   20/11/2026) y ~~marcar las útiles de las fichas que ya estaban publicadas~~ (63, hecho el 20/11/2026: Tech
   Spider tiene 146 de AIF-C01, con 39 de "Fundamentos de IA generativa", que aquí solo tiene 5);
   (2) ~~aquí, `data/spider.json` y `simulacro.js` leyendo esas preguntas en solo lectura~~ (hecho el
-  20/11/2026: el simulacro de AIF-C01 tiene 244 preguntas, 146 de Tech Spider); (3) ~~el menú "Conceptos" › "AIF-C01"~~
+  20/11/2026: el simulacro de AIF-C01 tiene 244 preguntas, 146 de Tech Trainer); (3) ~~el menú "Conceptos" › "AIF-C01"~~
   (hecho el 20/11/2026: `conceptos-aif-c01.html`, generada con `scripts/generar_conceptos.py`). **Plan de
-  AIF-C01 con Tech Spider completo.**
+  AIF-C01 con Tech Trainer completo.**
   Preguntar al usuario si se revisa el sesgo de longitud de las preguntas no difíciles de SAP-C03 (la
   correcta es la más larga en el 80 %). Después, la cola 5.B
   (ordenándola por lo que falte en cada dominio según `revisar_preguntas.py --dominios`) y la cola práctica con `ecr`. Resuelto el hueco de AIF-C01 en "Fundamentos de IA generativa": con
-  las de Tech Spider hay 44 (un simulacro completo pide 16).
+  las de Tech Trainer hay 44 (un simulacro completo pide 16).
   **Avisos con fecha que hay que pasar a pasado cuando llegue el día:** `support` (planes antiguos) el 01/01/2027. La nota "Examen disponible a partir del…"
   de SAP-C03 (17/11/2026) y DVA-C03 (01/12/2026) desaparece sola al llegar la fecha (`examenDesde`).
 - **Juegos (11/10/2026):** el modo funciones sale del juego de memoria y pasa a ser el juego
@@ -200,8 +200,8 @@ sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "
 |---|---|
 | Stack | HTML/CSS/JS puro, sin framework ni build ni `package.json`, igual que `kopi-web`. |
 | Estilo | Paleta y componentes de `kopi-web/styles.css` (`--cyan`, `--violet`, `--magenta`, `--gradient-brand`), **copiados** porque los repos son independientes. |
-| Hosting | Solo GitHub Pages (`arquitechthor.github.io/aws-cert-study/`). Sin dominio propio ni Route 53. |
-| Nombre del repo | `aws-cert-study` (antes `knowledgement-aws`). |
+| Hosting | Solo GitHub Pages (`arquitechthor.github.io/aws-trainer/`). Sin dominio propio ni Route 53. |
+| Nombre del repo | `aws-trainer` (antes `knowledgement-aws`). |
 | Certificaciones | **CLF-C02** (Cloud Practitioner), **AIF-C01** (AI Practitioner), **SAA-C03** (Solutions Architect – Associate), **DVA-C03** (Developer – Associate) y **SAP-C03** (Solutions Architect – Professional). Verificado el 2026-09-25 (SAA, AIF), el 2026-09-26 (CLF) y el 2026-10-28 (SAP-C03, DVA-C03) con las guías oficiales. En `certificaciones.json` van ordenadas por nivel. |
 | SAP-C03 y DVA-C03 | Decidido el 2026-10-28 (tarea 0.9). Al salir las guías nuevas, **SAP-C02 y DVA-C02 se quitan del sitio** aunque aún se puedan presentar (último día 16/11/2026 y 30/11/2026), a petición del usuario. SAP-C03 (examen desde el 17/11/2026): 75 preguntas (65 puntúan), 180 min, aprobado 720, cinco dominios. DVA-C03 (examen desde el 01/12/2026): 65 (50), 130 min, 720, cuatro dominios. `examenDesde` en `certificaciones.json` muestra "Examen disponible a partir del…" hasta esa fecha. **Alcance:** la lista de la guía; además, las funciones de un servicio padre de la lista (la guía de SAP-C03 dice que los incluye implícitamente: `s3-glacier`, `ec2-auto-scaling`, `auto-scaling`, `iam-identity-center`, `sts`) y servicios citados en las tareas (`artifact`, `bedrock-agentcore` en SAP; `fargate` en DVA). "AWS VPN" → Site-to-Site VPN + Client VPN; "Amazon Kinesis" → Kinesis Data Streams; "CloudWatch Logs" → `cloudwatch`. **Preguntas:** las de SAP-C02 pasan a SAP-C03 con dominio nuevo (señales en enunciado y respuestas, servicio y dominio antiguo, y revisión a mano siguiendo la tabla de recategorización de la guía); las de servicios fuera de alcance quedan con `certificaciones: []` y `dominio: ""`. Los servicios sin ninguna certificación siguen publicados con "Ninguna de las guías vigentes" en la cabecera. CLF-C02 sigue vigente sin nueva versión anunciada. |
 | Idioma | Español. Los nombres de servicio van en inglés, como los usa AWS. Las categorías usan la **traducción oficial de AWS** (guías en `es_es`) **con su nombre en inglés** como referencia, por ejemplo "Computación (*Compute*)". |
@@ -232,7 +232,7 @@ sesión, lee "Estado actual"; al terminar, marca las tareas hechas y actualiza "
 ## Arquitectura prevista
 
 ```
-aws-cert-study/
+aws-trainer/
 ├── index.html                # portada: buscador + filtros + tarjetas de servicios
 ├── servicio.html             # "Próximamente disponible" genérica (?id=<id>)
 ├── memoria.html              # juego de memoria por categorías (Fase 4)
@@ -377,7 +377,7 @@ dominios con su nombre en español/inglés y su peso (%).
 
 ### Consideraciones técnicas
 
-- GitHub Pages sirve el sitio bajo `/aws-cert-study/`, así que **todas las rutas deben ser
+- GitHub Pages sirve el sitio bajo `/aws-trainer/`, así que **todas las rutas deben ser
   relativas** (`data/servicios.json`, nunca `/data/...`).
 - Los `fetch` de JSON no funcionan con `file://`. Para verlo en local:
   `npx serve .` o `python -m http.server`.
@@ -389,9 +389,9 @@ dominios con su nombre en español/inglés y su peso (%).
 
 Objetivo: tener el catálogo completo de servicios y categorías de las 3 certificaciones.
 
-- [x] **0.1** Renombrar el repo en GitHub: `knowledgement-aws` → `aws-cert-study`
+- [x] **0.1** Renombrar el repo en GitHub: `knowledgement-aws` → `aws-trainer`
       (Settings → General → Repository name). Después, actualizar el remoto local y renombrar la carpeta.
-      *Hecho: remoto `https://github.com/arquitechthor/aws-cert-study.git`, carpeta `kopi/aws-cert-study/`.*
+      *Hecho: remoto `https://github.com/arquitechthor/aws-trainer.git`, carpeta `kopi/aws-trainer/`.*
 - [x] **0.2** Configurar el MCP de AWS en el proyecto (`.mcp.json`):
       `claude mcp add --transport http --scope project aws-knowledge https://knowledge-mcp.global.api.aws`
       *Hecho: `.mcp.json` creado y endpoint probado (responde a `tools/list`). Claude Code lo carga
@@ -702,7 +702,7 @@ resto de la cola son las de cuando se creó; las actuales están en `servicios.j
       `scripts/generar_sitemap.py` (168 URL; repetirlo al publicar o cambiar páginas) y `robots.txt`
       en la raíz del dominio, repo `arquitechthor.github.io` (06/10/2026).
 - [x] **3.4** Enlace a este sitio desde `kopi-web` (en otro repo). → Ya existía: pie común
-      "Apuntes AWS" y la sección de stack de `kopi-web` enlaza a las guías de los servicios de Kopi
+      "AWS Trainer" y la sección de stack de `kopi-web` enlaza a las guías de los servicios de Kopi
       (comprobado el 06/10/2026).
 - [x] **3.5** Cambiar "Sobre mí" a la futura web independiente cuando exista. → `https://arquitechthor.github.io/` (26/09/2026).
 - [ ] **3.6** Ampliar a más certificaciones si hace falta (el modelo ya lo permite). **Aplazada**
@@ -1018,18 +1018,18 @@ guía donde aparece. Coste muy bajo.
 
 | Fecha | Qué se hizo |
 |---|---|
-| 2026-11-30 | Pie del resumen en audio (pedido por el usuario, igual que en Tech Spider): queda solo «(conversación generada con NotebookLM)» en Bedrock, CodeArtifact y SageMaker AI (sus dos audios). |
-| 2026-11-27 | **Cola de estudio** (pedida por el usuario, a la vez que en Tech Spider): `assets/cola-boton.js` en las 177 guías y la plantilla, `cola.html` + `assets/cola.js`, enlace «Cola» en Mi estudio en las 190 páginas, helpers `leerCola/ordenCola/posicionEnCola/ponerEnCola` en `datos.js`, clave `cola` sincronizada en `cuenta.js`, aviso legal, `cuenta.html` y `CLAUDE.md`. Lógica probada en Node; sin probar en navegador. |
+| 2026-11-30 | Pie del resumen en audio (pedido por el usuario, igual que en Tech Trainer): queda solo «(conversación generada con NotebookLM)» en Bedrock, CodeArtifact y SageMaker AI (sus dos audios). |
+| 2026-11-27 | **Cola de estudio** (pedida por el usuario, a la vez que en Tech Trainer): `assets/cola-boton.js` en las 177 guías y la plantilla, `cola.html` + `assets/cola.js`, enlace «Cola» en Mi estudio en las 190 páginas, helpers `leerCola/ordenCola/posicionEnCola/ponerEnCola` en `datos.js`, clave `cola` sincronizada en `cuenta.js`, aviso legal, `cuenta.html` y `CLAUDE.md`. Lógica probada en Node; sin probar en navegador. |
 | 2026-11-27 | **SageMaker AI con dos audios** (pedido por el usuario): el recurso `cbb9ef18-…` («(1/2)») pasa a ser el principal y el anterior («(2/2)») va bajo "A fondo". |
 | 2026-11-24 | **Audio de SageMaker AI desde Kopi** (pedido por el usuario): recurso `6d1eeddd-3dc2-4b61-a3d4-b3c7a200f188` (AUDIO, «Amazon SageMaker AI», comprobado en la API pública) antes de "Qué es", `audio-kopi.js` y `"audio": true`. |
 | 2026-11-24 | **SageMaker AI pasa a servicio clave** (pedido por el usuario): "A fondo", aviso de las piezas sin clientes nuevos desde el 30/07/2026, preguntas 005 y 007 reescritas, 010–013 nuevas (3 difíciles), siglas A2I y SHAP. |
 | 2026-11-11 | **Audio de CodeArtifact desde Kopi** (decisión del usuario: leer los audios de la API pública de Kopi en vez de subirlos): `assets/audio-kopi.js`, guía de CodeArtifact, `"audio": true`, estilos y aviso legal. Probado con la API simulada (desde localhost no hay CORS), también el caso de error. |
-| 2026-11-11 | **Mi telaraña de AWS** en Mi progreso (decisión del usuario): `assets/telarana.js` copiado de Tech Spider, árbol AWS → categorías → servicios coloreado por progreso, `?cat=`, teclado (flechas, Esc), enlace desde el catálogo, estilos en `styles.css`, aviso legal (Tech Spider lee el progreso). Probado en Chrome sin ventana a 1300 y 520 px. |
-| 2026-11-06 | **Cuenta Kopi opcional** (decisión del usuario, misma estrategia que Tech Spider: login gestionado de Cognito con PKCE, App Client y authorizer propios en Kopi). `assets/cuenta.js`, `cuenta.html`, `pagina-cuenta.js`; `AwsDatos.avisarGuardado()` desde `guardarProgreso`, `simulacro.js` y el borrado de Mi progreso; catálogo y Mi progreso se repintan al sincronizar; unión de simulacros por intentos; aviso legal. Pendiente del bootstrap en AWS y de rellenar `CONFIG`. |
+| 2026-11-11 | **Mi telaraña de AWS** en Mi progreso (decisión del usuario): `assets/telarana.js` copiado de Tech Trainer, árbol AWS → categorías → servicios coloreado por progreso, `?cat=`, teclado (flechas, Esc), enlace desde el catálogo, estilos en `styles.css`, aviso legal (Tech Trainer lee el progreso). Probado en Chrome sin ventana a 1300 y 520 px. |
+| 2026-11-06 | **Cuenta Kopi opcional** (decisión del usuario, misma estrategia que Tech Trainer: login gestionado de Cognito con PKCE, App Client y authorizer propios en Kopi). `assets/cuenta.js`, `cuenta.html`, `pagina-cuenta.js`; `AwsDatos.avisarGuardado()` desde `guardarProgreso`, `simulacro.js` y el borrado de Mi progreso; catálogo y Mi progreso se repintan al sincronizar; unión de simulacros por intentos; aviso legal. Pendiente del bootstrap en AWS y de rellenar `CONFIG`. |
 | 2026-11-07 | **Cuenta Kopi activada:** bootstrap `bootstrap-study-progress.ps1` ejecutado (reutiliza el dominio existente del User Pool, `eu-south-2yunp5zgur`, login gestionado v2) y `CONFIG` de `assets/cuenta.js` relleno. Falta la prueba con login real. |
-| 2026-11-04 | Voz de Google como predeterminada de "Escuchar la guía" (igual que en Tech Spider, petición del usuario); la elegida en el selector sigue mandando. Aviso legal actualizado. |
-| 2026-11-04 | **Lectura en voz alta** en las 177 guías y la plantilla (`assets/lectura.js`, de Tech Spider): Web Speech API, barra de control, `apuntes-aws.lectura`, diccionario `LEER` → `leer` en `data/siglas.json`, aviso legal (voces en línea). |
-| 2026-09-25 | Plan creado. Decisiones iniciales: 3 certificaciones, GitHub Pages, CC BY-SA 4.0, nombre `aws-cert-study`. |
+| 2026-11-04 | Voz de Google como predeterminada de "Escuchar la guía" (igual que en Tech Trainer, petición del usuario); la elegida en el selector sigue mandando. Aviso legal actualizado. |
+| 2026-11-04 | **Lectura en voz alta** en las 177 guías y la plantilla (`assets/lectura.js`, de Tech Trainer): Web Speech API, barra de control, `apuntes-aws.lectura`, diccionario `LEER` → `leer` en `data/siglas.json`, aviso legal (voces en línea). |
+| 2026-09-25 | Plan creado. Decisiones iniciales: 3 certificaciones, GitHub Pages, CC BY-SA 4.0, nombre `aws-trainer`. |
 | 2026-09-25 | Fase 0: repo renombrado, `.mcp.json`, guías verificadas (SAP-C02 se retira y SAP-C03 entra como certificación aparte), `servicios.json` (155), `categorias.json` (20), `certificaciones.json`, `data/fuentes/` y cola priorizada. |
 | 2026-09-25 | Añadida la Fase 4 (juego de memoria con iconos oficiales de AWS); `data/asset-package/` en `.gitignore`. |
 | 2026-09-25 | Fase 1 completada: portada con filtros, página "Próximamente", plantilla + quiz, aviso legal, licencia CC BY-SA 4.0, `CLAUDE.md`. Fase 4 revisada: tablero mínimo 6×6 y parejas por categoría con varias cartas posibles. |
@@ -1048,7 +1048,7 @@ guía donde aparece. Coste muy bajo.
 | 2026-09-26 | Decidido (para la próxima sesión) el campo `frase` en los 164 servicios con fila "En una frase:" en guías y "Próximamente", y como texto de las tarjetas del catálogo en lugar del resumen; tarea 4.11 ampliada. Sesión cerrada con 47 guías publicadas. |
 | 2026-09-28 | Tarea 4.11 (primera parte): campo `frase` en los 164 servicios de `servicios.json` (60–90 caracteres, sin nombre, sigla ni id del servicio, distinguiendo vecinos como SQS/SNS, EBS/EFS, Athena/Redshift) y comprobador `scripts/revisar_frases.py`. Pendiente: mostrarla en guías, "Próximamente" y catálogo. |
 | 2026-09-28 | Tarea 4.11 (segunda parte): fila "En una frase:" en las 47 guías (la inserta `revisar_texto.py` desde `servicios.json`, con siglas marcadas), en "Próximamente" y en la plantilla; las tarjetas del catálogo muestran la frase en lugar del resumen; 15 siglas nuevas en el glosario. Menú homologado con `kopi-web` y la web personal: "Sobre mí" primero y sin el botón "Ir a Kopi". |
-| 2026-09-28 | Menú y pie homologados con `kopi-web` y la web personal: 24 px entre enlaces, 16 px de margen en móvil, enlace activo con `aria-current` (`nav.js`) y línea común "Kopi Tools · Apuntes AWS · Sobre mí" al final del pie. El buscador del catálogo también busca en la frase ("cola" encuentra SQS), con las coincidencias por nombre primero. |
+| 2026-09-28 | Menú y pie homologados con `kopi-web` y la web personal: 24 px entre enlaces, 16 px de margen en móvil, enlace activo con `aria-current` (`nav.js`) y línea común "Kopi Tools · AWS Trainer · Sobre mí" al final del pie. El buscador del catálogo también busca en la frase ("cola" encuentra SQS), con las coincidencias por nombre primero. |
 | 2026-10-02 | Fase 4: juego de memoria publicado (`memoria.html` + `assets/memoria.js`) con los modos categorías y funciones, panel de configuración (modo, certificación, tamaño, categorías, modo difícil) reflejado en la URL y recordado en `localStorage`, pantalla final con repaso y enlaces, mejores marcas, teclado (Tab, flechas, Intro) y `aria-label` por carta. Enlace "Memoria" en el menú de todas las páginas y botón en la portada; aviso legal actualizado. Probado en navegador a 1280 px y 375 px (sin desplazamiento horizontal). Tareas 4.4–4.10 y 4.12–4.15. |
 | 2026-10-02 | Fase 2: publicadas 5 guías de Administración y gobernanza (Organizations, Config, Control Tower, Trusted Advisor y Proton), con 38 preguntas originales (52 de 164). Datos contrastados con la documentación actual: Proton termina su soporte el 07/10/2026 (cerrado a clientes nuevos desde el 07/10/2025; alternativas: Git sync de CloudFormation, CodePipeline + CodeBuild, GitHub Actions, Harmonix); Organizations con 10 SCP por raíz, OU o cuenta, 5 niveles de OU, RCP y políticas declarativas; Control Tower con controles preventivos (SCP/RCP), de detección (Config) y proactivos (hooks) y la landing zone 4.0 sin OU de seguridad obligatoria; Config con grabación continua o diaria; Trusted Advisor con seis categorías y los planes nuevos (Business Support+, Enterprise, Unified Operations; Developer, Business y Enterprise On-Ramp se retiran el 01/01/2027). |
 | 2026-10-02 | Fase 2: categoría Administración y gobernanza completa con 12 guías más (AppConfig, CDK, CLI, Compute Optimizer, Health Dashboard, License Manager, Managed Grafana, Managed Service for Prometheus, Management Console, Service Catalog, Service Quotas y Well-Architected Tool) y 81 preguntas originales (64 de 164). Avisos: AppRegistry de Service Catalog sin clientes nuevos desde el 30/07/2026 y myApplications de la consola sin aplicaciones nuevas. Datos contrastados: Compute Optimizer analiza 14 días (93 con métricas mejoradas, de pago), retención de Prometheus de 150 días ampliable a 3 años, API de AWS Health solo con Business Support+ o superior, plantilla de cuotas con hasta 10 aumentos, precedencia de credenciales de la CLI. Service Quotas no tiene icono propio y usa el de su categoría. |
@@ -1074,7 +1074,7 @@ guía donde aparece. Coste muy bajo.
 | 2026-10-13 | **Arquitecto: solución en PDF A4** (tarea 6.9, pedida por el usuario): `assets/arquitecto-pdf.js` con jsPDF 2.5.2 en local (`assets/vendor/`), botón solo en escenarios resueltos, topes de tamaño en `revisar_escenarios.py`. Revisados a ojo los PDF de los 13 escenarios (todos con la letra al 100 %) y tres escenarios de prueba con todo en el tope (caben al 80-85 %). README, aviso legal y `CLAUDE.md` actualizados. |
 | 2026-10-13 | **Escenario SignMad** (pedido por el usuario): inspirado en la arquitectura actual de Xigmad (web estática con Route 53, ACM, CloudFront con función de rutas y S3 privado con OAC; despliegue con CodeCommit, EventBridge, CodeBuild y CloudWatch Logs), con el nombre cambiado y sin identificadores reales. 14 escenarios. `AAAA` (tipo de registro DNS) añadido a las excepciones de siglas del validador. Probado en navegador (sin flechas que crucen nodos) y su PDF cabe al 100 %. |
 | 2026-10-13 | **Logo nuevo** (pedido por el usuario): nube azul con cuerno de neón sobre fondo oscuro. Recorte cuadrado de la imagen del usuario regenerando `assets/logo.png` (256), `favicon-192.png`, `apple-touch-icon.png` (180) y `favicon-32.png` con los mismos nombres, así que menú, pie, favicons y PDF de Arquitecto lo usan sin tocar el HTML. |
-| 2026-10-16 | **Logo cambiado otra vez** (pedido por el usuario): nube de neón azul y morada con cuerno sobre fondo de código binario (`aws-cert-study.png`, 1254 px, ya cuadrada). Regenerados `assets/logo.png` (256), `favicon-192.png`, `apple-touch-icon.png` (180) y `favicon-32.png` con los mismos nombres; sin cambios en el HTML. |
+| 2026-10-16 | **Logo cambiado otra vez** (pedido por el usuario): nube de neón azul y morada con cuerno sobre fondo de código binario (`aws-trainer.png`, 1254 px, ya cuadrada). Regenerados `assets/logo.png` (256), `favicon-192.png`, `apple-touch-icon.png` (180) y `favicon-32.png` con los mismos nombres; sin cambios en el HTML. |
 | 2026-10-16 | **IAM, servicio clave** (pedido por el usuario): `"clave": true`, sección "A fondo: temas avanzados" (evaluación de una petición paso a paso, rol frente a política de recurso entre cuentas y *confused deputy*, ABAC con etiquetas de sesión, delegación sin escalada con límites de permisos e `iam:PassRole`, tabla de cuotas y organización sin credenciales permanentes: raíz centralizado con `sts:AssumeRoot`, Roles Anywhere, OIDC, Pod Identity y Access Analyzer) y 5 preguntas difíciles de SAP-C02 (iam-012 a iam-016, una por dominio y dos de complejidad organizativa). Datos contrastados con la documentación actual. Python 3.12 instalado en el equipo (winget, usuario) para `revisar_texto.py`. Probado en navegador (16 preguntas, 5 difíciles, aviso de la cabecera, sin desplazamiento horizontal a 375 px). Tarea 5.2: `iam` hecho. |
 | 2026-10-28 | **Tarea 0.9: guías SAP-C03 y DVA-C03** (pedido por el usuario, que también pidió quitar las que se retiran): `certificaciones.json` sin SAP-C02 ni DVA-C02 y con SAP-C03 y DVA-C03 vigentes (dominios, examen, `examenDesde`); `data/fuentes/SAP-C03.txt` y `DVA-C03.txt` (las de C02 se borran; quedan en git); `servicios.json` con el alcance nuevo y 19 servicios nuevos en `pendiente` (Prioridad 6); preguntas migradas: 207 a SAP-C03 en cinco dominios, las de DVA a DVA-C03 y 170 sin certificación por estar su servicio fuera de alcance; escenarios de Arquitecto, chips y meta description de las guías, avisos de las guías que citaban SAP-C02, enlaces a los "Próximamente" nuevos (`revisar_texto.py --escribir`), `sitemap.xml`, README y `CLAUDE.md`. Nota "Examen disponible a partir del…" en la tarjeta y en la ficha del simulacro. |
 | 2026-10-28 | **Servicios fuera de los exámenes** (pedido por el usuario): siguen en el sitio salvo los retirados o integrados en otro servicio. Borrados `iot-1-click`, `iot-events`, `iot-things-graph`, `proton`, `pinpoint` y `managed-blockchain` (página, preguntas, icono y entrada; ninguna otra página los enlazaba) y la categoría Blockchain (20 categorías, 177 servicios). `sitemap.xml` regenerado. |
@@ -1089,6 +1089,6 @@ guía donde aparece. Coste muy bajo.
 | 2026-11-12 | **Comandos de ejemplo en CodeArtifact** (pedido por el usuario, que también usa el sitio para aprender los servicios de su trabajo): sección opcional nueva `id="comandos"` tras "Conceptos clave" con `login` (npm, pip, twine; duración del token, `--dry-run`, permiso `sts:GetServiceBearerToken` en la política de la identidad), token y punto de enlace para Maven/Gradle con `settings.xml`, e instalar y publicar. Datos contrastados con la documentación actual (3 fuentes nuevas) y una trampa de examen más. Estilo `.doc pre` (desplazamiento dentro del bloque); plantilla, `CLAUDE.md` y estructura fija actualizados. Probado en navegador a escritorio y 375 px (sin desplazamiento horizontal de la página, cuestionario cargado). |
 | 2026-11-12 | **Bedrock, servicio clave, y cola práctica** (pedidos por el usuario): `"clave": true` en Bedrock, sección "A fondo: temas avanzados" (cuotas, reserva de `max_tokens` y consumo de los tokens de salida, perfiles geográficos y global con sus permisos y el choque con las SCP de regiones, guardrails obligatorios con `bedrock:GuardrailIdentifier`, guardrail de cuenta y política de Bedrock de Organizations, perfiles de inferencia de aplicación para repartir costes, registro de invocaciones, puntos de enlace, tabla de almacenes vectoriales, metadatos para filtrar por usuario y tabla de opciones de consumo), 4 trampas nuevas y 5 preguntas difíciles de SAP-C03 (bedrock-008 a 012, una por dominio). Secciones "Comandos de ejemplo" en Bedrock (`converse`, perfiles, `retrieve-and-generate`), IAM Identity Center (`configure sso`, `sso-session`, perfiles, `sso login`, `export-credentials`) y STS (`get-caller-identity`, `assume-role` exportando variables, perfil con `role_arn`, `decode-authorization-message`). Cola 5.A reordenada según el trabajo del usuario. Datos contrastados con la documentación actual; probado en navegador a 375 px (sin desplazamiento horizontal, cuestionarios cargados, 5 etiquetas ⚠ en Bedrock, sin errores). |
 | 2026-11-13 | **Así lo uso en Prompt Quest y Kopi Chess** (pedido por el usuario, junto con las páginas "Aprendizajes de" de arquitechthor.github.io): secciones opcionales nuevas `id="prompt-quest"` y `id="kopi-chess"` (código público, con enlaces a los ficheros en GitHub y al caso de estudio en `arquitechthor.github.io/aprendizajes/`), justo después de "Así lo uso en Kopi" o, si no la hay, antes de "Trampas de examen". Prompt Quest en Bedrock, SQS, Lambda, DynamoDB, S3, CloudFront, EventBridge, CDK y Secrets Manager; Kopi Chess en DynamoDB y API Gateway. Cada "Así lo uso en Kopi" enlaza además a "Aprendizajes de Kopi Tools". `revisar_texto.py --escribir` aplicado a las 10 guías. |
-| 2026-11-19 | **Propuestas de SAP-C03 1–4** (pedidas por el usuario): `scripts/revisar_preguntas.py` (sesgo de la opción más larga, enunciados cortos en difíciles, difíciles por dominio frente al simulacro); 53 difíciles reescritas; 51 difíciles nuevas (cola 5.A completa con sus secciones "A fondo", y 11 de costes, resiliencia y operaciones); tareas 5.2 y 5.4 hechas; tres escenarios de Arquitecto de SAP-C03 (`inspeccion-centralizada`, `perimetro-datos`, `activo-activo`); 11 siglas nuevas. Comprobado en Chrome: diagramas sin cruces, las ocho guías a 1200 y 375 px sin desplazamiento horizontal y el simulacro completo de solo difíciles con 75 preguntas. AIF-C01: propuesta de "Conceptos" con Tech Spider, pendiente de confirmar. |
-| 2026-11-20 | **Simulacro con preguntas de Tech Spider** (paso 4 del plan conjunto de AIF-C01, pedido por el usuario): `data/spider.json` (raíz de Tech Spider y sus 16 temas con preguntas de AIF-C01) y `simulacro.js` las carga en solo lectura junto a las propias, marcadas con `externo`: no se guardan en `apuntes-aws.progreso` (el repaso de falladas no las trae y el botón solo sale si hay falladas propias), la corrección lleva la etiqueta "Tech Spider" y enlaza a su ficha, y el texto de disponibles dice cuántas son de allí. AIF-C01 pasa de 98 a 244 preguntas (IA generativa de 5 a 44). Glosario: LLM, RLHF, BLEU, ROUGE, RMSE, CNN y RNN (solo `siglas.json`, sin tocar guías). Aviso legal (sección 4) y `CLAUDE.md`. Probado con un DOM simulado en Node (pool de AIF-C01 y SAA-C03 sin cambios); sin probar en navegador. En local, sirviendo solo este repo, las preguntas de Tech Spider no cargan: servir la carpeta padre. |
-| 2026-11-20 | **Conceptos › AIF-C01** (paso 5 del plan conjunto, pedido por el usuario): página `conceptos-aif-c01.html` con las 16 fichas de Tech Spider que cubren la AIF-C01 en cuatro bloques (fundamentos, IA generativa, aplicaciones e IA responsable, definidos en `guias` de `data/spider.json`), con nombre, frase y número de preguntas leídos de Tech Spider por `scripts/generar_conceptos.py` (falla si un tema no está publicado o etiquetado o falta en una de las dos listas; marca las siglas). Accesos al simulacro de AIF-C01, al catálogo filtrado y a la guía oficial, y cómo encaja con Bedrock, SageMaker AI y AgentCore. Menú nuevo "Conceptos ▾" (AIF-C01) entre Catálogo y Juegos en las 189 páginas y la plantilla; estilos `.conceptos-*`; `sitemap.xml` (184 URL); `CLAUDE.md`. Comprobado con Chrome sin interfaz sobre el fichero local: el menú cabe a 770 y 1050 px, las tarjetas se ven bien y a 375 px no hay desplazamiento horizontal. |
+| 2026-11-19 | **Propuestas de SAP-C03 1–4** (pedidas por el usuario): `scripts/revisar_preguntas.py` (sesgo de la opción más larga, enunciados cortos en difíciles, difíciles por dominio frente al simulacro); 53 difíciles reescritas; 51 difíciles nuevas (cola 5.A completa con sus secciones "A fondo", y 11 de costes, resiliencia y operaciones); tareas 5.2 y 5.4 hechas; tres escenarios de Arquitecto de SAP-C03 (`inspeccion-centralizada`, `perimetro-datos`, `activo-activo`); 11 siglas nuevas. Comprobado en Chrome: diagramas sin cruces, las ocho guías a 1200 y 375 px sin desplazamiento horizontal y el simulacro completo de solo difíciles con 75 preguntas. AIF-C01: propuesta de "Conceptos" con Tech Trainer, pendiente de confirmar. |
+| 2026-11-20 | **Simulacro con preguntas de Tech Trainer** (paso 4 del plan conjunto de AIF-C01, pedido por el usuario): `data/spider.json` (raíz de Tech Trainer y sus 16 temas con preguntas de AIF-C01) y `simulacro.js` las carga en solo lectura junto a las propias, marcadas con `externo`: no se guardan en `apuntes-aws.progreso` (el repaso de falladas no las trae y el botón solo sale si hay falladas propias), la corrección lleva la etiqueta "Tech Trainer" y enlaza a su ficha, y el texto de disponibles dice cuántas son de allí. AIF-C01 pasa de 98 a 244 preguntas (IA generativa de 5 a 44). Glosario: LLM, RLHF, BLEU, ROUGE, RMSE, CNN y RNN (solo `siglas.json`, sin tocar guías). Aviso legal (sección 4) y `CLAUDE.md`. Probado con un DOM simulado en Node (pool de AIF-C01 y SAA-C03 sin cambios); sin probar en navegador. En local, sirviendo solo este repo, las preguntas de Tech Trainer no cargan: servir la carpeta padre. |
+| 2026-11-20 | **Conceptos › AIF-C01** (paso 5 del plan conjunto, pedido por el usuario): página `conceptos-aif-c01.html` con las 16 fichas de Tech Trainer que cubren la AIF-C01 en cuatro bloques (fundamentos, IA generativa, aplicaciones e IA responsable, definidos en `guias` de `data/spider.json`), con nombre, frase y número de preguntas leídos de Tech Trainer por `scripts/generar_conceptos.py` (falla si un tema no está publicado o etiquetado o falta en una de las dos listas; marca las siglas). Accesos al simulacro de AIF-C01, al catálogo filtrado y a la guía oficial, y cómo encaja con Bedrock, SageMaker AI y AgentCore. Menú nuevo "Conceptos ▾" (AIF-C01) entre Catálogo y Juegos en las 189 páginas y la plantilla; estilos `.conceptos-*`; `sitemap.xml` (184 URL); `CLAUDE.md`. Comprobado con Chrome sin interfaz sobre el fichero local: el menú cabe a 770 y 1050 px, las tarjetas se ven bien y a 375 px no hay desplazamiento horizontal. |

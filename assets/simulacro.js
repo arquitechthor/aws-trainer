@@ -5,7 +5,7 @@
  * Simulacro: preguntas de todos los servicios publicados de una certificación que llevan esa
  * certificación en "certificaciones", repartidas por dominio según su peso en la guía oficial
  * (cuota por mayor resto; si un dominio no tiene bastantes, se completa con los demás y se avisa).
- * Además, las preguntas de conceptos de Tech Spider (mismo origen) etiquetadas con la certificación,
+ * Además, las preguntas de conceptos de Tech Trainer (mismo origen) etiquetadas con la certificación,
  * de los temas que lista data/spider.json; se leen sin modificarlas y no se guardan en el progreso.
  * Una pregunta cada vez, tiempo límite proporcional al examen real, "marcar para revisar" y
  * corrección al final, con resultado por dominio. Configuración en la URL
@@ -37,7 +37,7 @@
 
   let datos = null;
   let glosario = null;
-  let spider = null; // data/spider.json: raíz de Tech Spider y sus temas por certificación
+  let spider = null; // data/spider.json: raíz de Tech Trainer y sus temas por certificación
   const cache = new Map(); // servicio (o "spider:<tema>") -> preguntas
   const params = new URLSearchParams(location.search);
   const repaso = params.get('repaso') === '1';
@@ -97,8 +97,8 @@
   }
 
   /**
-   * Preguntas de Tech Spider para una certificación, en solo lectura. Cada una lleva `externo`
-   * (su tema) para no guardarla en el progreso de este sitio y enlazar a su ficha. Si Tech Spider no
+   * Preguntas de Tech Trainer para una certificación, en solo lectura. Cada una lleva `externo`
+   * (su tema) para no guardarla en el progreso de este sitio y enlazar a su ficha. Si Tech Trainer no
    * responde (por ejemplo, en local sirviendo solo este repo), simplemente no hay preguntas suyas.
    */
   async function preguntasSpider(cert) {
@@ -144,7 +144,7 @@
     el.cert.value = config.cert;
 
     if (repaso) {
-      document.title = 'Repaso de falladas — Apuntes AWS';
+      document.title = 'Repaso de falladas — AWS Trainer';
       el.titulo.innerHTML = 'Repaso de <span class="gradient-text">falladas</span>';
       el.intro.textContent = 'Las preguntas que fallaste la última vez que las respondiste, en una guía o en un simulacro. '
         + 'Sin tiempo límite; cuando aciertes una, sale del repaso. '
@@ -223,7 +223,7 @@
     const l = longitudes(c)[config.longitud];
     const nSpider = pool.filter((p) => p.externo).length;
     el.disponibles.textContent = `${pool.length} preguntas disponibles para ${c.codigo}.`
-      + (nSpider ? ` ${nSpider} son de las fichas de conceptos de Tech Spider.` : '');
+      + (nSpider ? ` ${nSpider} son de las fichas de conceptos de Tech Trainer.` : '');
     const extra = config.longitud === 'completo'
       ? ` Como el examen real, que tiene ${c.examen.preguntasPuntuadas} preguntas puntuables y ${c.examen.preguntasSinPuntuar} sin puntuar (aquí cuentan todas).`
       : '';
@@ -433,7 +433,7 @@
 
     // Progreso local: solo las respondidas.
     preguntas.forEach((p, i) => {
-      if (respuestas[i] === null || p.externo) return; // las de Tech Spider no se guardan aquí
+      if (respuestas[i] === null || p.externo) return; // las de Tech Trainer no se guardan aquí
       const sid = P.servicioDe(p.id);
       P.registrar(sid, (cache.get(sid) || [p]).map((q) => q.id), p.id, aciertos[i]);
     });
@@ -481,7 +481,7 @@
     const ref = repaso ? null : cert.examen.puntuacionMinima / 10;
     const sin = respuestas.filter((r) => r === null).length;
     const falladas = aciertos.filter((a) => !a).length;
-    // El repaso solo puede traer las de este sitio (las de Tech Spider no se guardan en el progreso).
+    // El repaso solo puede traer las de este sitio (las de Tech Trainer no se guardan en el progreso).
     const falladasRepasables = aciertos.filter((a, i) => !a && !preguntas[i].externo).length;
     const filas = [...grupos].filter(([, v]) => v.total).map(([nombre, v]) => `
       <tr>
@@ -550,12 +550,12 @@
           <span class="quiz-num">Pregunta ${i + 1}${examen.marcadas.has(i) ? ' · ⚑ marcada' : ''}</span>
           ${P.enunciado(p, t)}
         </legend>
-        <div class="quiz-tags">${P.etiquetas(p, { cert: repaso ? '' : examen.cert.codigo })}${p.externo ? '<span class="chip">Tech Spider</span>' : ''}</div>
+        <div class="quiz-tags">${P.etiquetas(p, { cert: repaso ? '' : examen.cert.codigo })}${p.externo ? '<span class="chip">Tech Trainer</span>' : ''}</div>
         ${P.respuestas(p, `rev-${i}`, t)}
         <div class="quiz-feedback">
           ${sinResponder ? `<p class="ko">✘ Sin responder.</p><div class="quiz-solucion-zona">${P.solucion(p, t)}</div><p>${t(p.explicacion)}</p>` : P.correccion(p, acierto, t)}
           ${s ? `<p><a href="${esc(urlServicio(s))}#preguntas">Repasar en la guía de ${esc(s.nombre)} →</a></p>` : ''}
-          ${p.externo ? `<p><a href="${esc(urlFichaSpider(p))}">Repasar en su ficha de Tech Spider →</a></p>` : ''}
+          ${p.externo ? `<p><a href="${esc(urlFichaSpider(p))}">Repasar en su ficha de Tech Trainer →</a></p>` : ''}
         </div>
       </fieldset>`;
   }

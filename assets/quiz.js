@@ -58,7 +58,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Noria - Apuntes AWS - ${nombreFichero(nombre)}.json`;
+    a.download = `Noria - AWS Trainer - ${nombreFichero(nombre)}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

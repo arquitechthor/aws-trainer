@@ -1,6 +1,6 @@
 /**
- * Telaraña de AWS en Mi progreso (window.AwsTelarana), COPIADA de assets/telarana.js de Tech Spider
- * (../arquitechthor-spider): los repos son independientes, así que si se arregla algo del dibujo
+ * Telaraña de AWS en Mi progreso (window.AwsTelarana), COPIADA de assets/telarana.js de Tech Trainer
+ * (../tech-trainer): los repos son independientes, así que si se arregla algo del dibujo
  * conviene llevarlo también allí. Dibuja en un <svg> la telaraña enfocada en un nodo: el nodo en el
  * centro, sus hijos en el primer anillo y sus nietos en el segundo. Solo dibuja: qué pasa al pulsar
  * un nodo lo decide quien llama (assets/progreso.js) con op.destinoDe() y op.navegar(), y el color
@@ -265,7 +265,7 @@
     if (conHijos) el('circle', { cx: it.x, cy: it.y, r: o.r + 6, class: 'anillo' }, a);
     el('circle', { cx: it.x, cy: it.y, r: o.r, class: 'punto' }, a);
 
-    // ☁ (guía en Apuntes AWS) delante del nombre; ↗ (acceso) detrás.
+    // ☁ (guía en AWS Trainer) delante del nombre; ↗ (acceso) detrás.
     const marca = it.acceso ? ' ↗' : '';
     const nube = n.externo ? '☁ ' : '';
     const cos = Math.cos(it.ang);

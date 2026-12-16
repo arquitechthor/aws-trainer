@@ -14,7 +14,7 @@ import datetime, json, os, subprocess
 from xml.sax.saxutils import escape
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = 'https://arquitechthor.github.io/aws-cert-study/'
+BASE = 'https://arquitechthor.github.io/aws-trainer/'
 FIJAS = [('index.html', ''), ('simulacro.html', 'simulacro.html'), ('memoria.html', 'memoria.html'),
          ('empareja.html', 'empareja.html'), ('arquitecto.html', 'arquitecto.html'),
          ('conceptos-aif-c01.html', 'conceptos-aif-c01.html'), ('aviso-legal.html', 'aviso-legal.html')]

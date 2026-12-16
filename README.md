@@ -1,9 +1,9 @@
-# aws-cert-study
+# aws-trainer
 
 Apuntes personales para preparar certificaciones de AWS, organizados por servicio, con
 preguntas de práctica originales. Sitio estático publicado con GitHub Pages:
 
-**https://arquitechthor.github.io/aws-cert-study/**
+**https://arquitechthor.github.io/aws-trainer/**
 
 Incluye una guía por servicio con preguntas de práctica (única, múltiple, ordenar y emparejar),
 simulacros de examen por certificación con tiempo y resultado por dominio, repaso de las preguntas

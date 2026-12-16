@@ -1,5 +1,5 @@
 /**
- * Cuenta Kopi (window.SpiderCuenta, mismo nombre que en Tech Spider, de donde se copió): guarda el progreso de estudio en la cuenta Kopi del usuario,
+ * Cuenta Kopi (window.SpiderCuenta, mismo nombre que en Tech Trainer, de donde se copió): guarda el progreso de estudio en la cuenta Kopi del usuario,
  * para tenerlo en cualquier dispositivo. Es opcional: sin sesión (o con el almacenamiento
  * bloqueado) la web funciona igual que siempre, solo con localStorage.
  *
@@ -15,10 +15,10 @@
  * entra con una cuenta en este navegador, lo local y lo remoto se unen (nada se pierde).
  */
 (function () {
-  // Lo único que cambia entre webs de estudio (este fichero se copia tal cual en aws-cert-study).
+  // Lo único que cambia entre webs de estudio (este fichero se copia tal cual en aws-trainer).
   const SITIO = {
     datos: window.AwsDatos,             // necesita url() y esc()
-    site: 'aws-cert-study',             // {site} de la API (STUDY_SITES en kopi-media-admin)
+    site: 'aws-cert-study',             // {site} de la API (STUDY_SITES en kopi-media-admin); id histórico, no cambiar
     claves: {                           // claves sincronizadas -> clave de localStorage
       progreso: 'apuntes-aws.progreso',
       simulacros: 'apuntes-aws.simulacros',
@@ -41,7 +41,7 @@
     claveSync: 'apuntes-aws.sincronizacion',
     eventoGuardado: 'aws:guardado',     // lo lanza AwsDatos.avisarGuardado(clave)
     eventoSincronizado: 'aws:sincronizado',
-    nombre: 'Apuntes AWS',
+    nombre: 'AWS Trainer',
   };
   const D = SITIO.datos;
 
@@ -378,7 +378,7 @@
       a.dataset.cuentaMenu = '';
       if (document.querySelector('[data-cuenta]')) a.setAttribute('aria-current', 'page');
       // Si el menú tiene un submenú marcado con data-cuenta-destino (p. ej. "Mi estudio" en
-      // aws-cert-study), el enlace va al final de ese submenú; si no, antes de "Arquitechthor".
+      // aws-trainer), el enlace va al final de ese submenú; si no, antes de "Arquitechthor".
       const destino = links.querySelector('[data-cuenta-destino]');
       const ultimo = links.lastElementChild;
       if (destino) {

@@ -365,7 +365,7 @@
     doc.setDrawColor(...COLOR.borde);
     doc.setLineWidth(0.2);
     doc.line(M, PIE_Y, ANCHO - M, PIE_Y);
-    const enlace = `https://arquitechthor.github.io/aws-cert-study/arquitecto.html?escenario=${encodeURIComponent(e.id)}`;
+    const enlace = `https://arquitechthor.github.io/aws-trainer/arquitecto.html?escenario=${encodeURIComponent(e.id)}`;
     fuente(doc, 6.5, 'normal', COLOR.cian);
     doc.textWithLink(enlace.replace('https://', ''), M, PIE_Y + 3.5, { url: enlace });
     fuente(doc, 6, 'normal', COLOR.tenue);
@@ -392,10 +392,10 @@
     const m = maquetar(doc, e, g, servicio);
     if (!m.cabe) throw new Error(`El escenario ${e.id} no cabe en una hoja A4`);
     doc.setProperties({
-      title: `${plano(e.titulo)} - Arquitecto - Apuntes AWS`,
+      title: `${plano(e.titulo)} - Arquitecto - AWS Trainer`,
       subject: 'Solución de un escenario del juego Arquitecto',
       author: 'Héctor Guzmán',
-      creator: 'Apuntes AWS (arquitechthor.github.io/aws-cert-study)',
+      creator: 'AWS Trainer (arquitechthor.github.io/aws-trainer)',
     });
     cabecera(doc, e, logo);
     izquierda(doc, e, g, m.k);

@@ -1,10 +1,10 @@
-"""Rellena conceptos-aif-c01.html con las fichas de Tech Spider que cubren la AIF-C01.
+"""Rellena conceptos-aif-c01.html con las fichas de Tech Trainer que cubren la AIF-C01.
 
 Lee data/spider.json (bloques de "guias" y temas de "certificaciones") y, del repo hermano
-../arquitechthor-spider, data/nodos.json (nombre y frase de cada ficha) y data/preguntas/<tema>.json
+../tech-trainer, data/nodos.json (nombre y frase de cada ficha) y data/preguntas/<tema>.json
 (cuántas preguntas llevan la certificación). Escribe las tarjetas entre <!-- TEMAS:INICIO --> y
 <!-- TEMAS:FIN --> y marca las siglas de toda la página con el glosario de revisar_texto.py.
-Ejecútalo cuando cambie data/spider.json o Tech Spider publique, renombre o etiquete un tema.
+Ejecútalo cuando cambie data/spider.json o Tech Trainer publique, renombre o etiquete un tema.
 
 Uso: python scripts/generar_conceptos.py          (prueba: dice si cambiaría)
      python scripts/generar_conceptos.py --escribir
@@ -17,7 +17,7 @@ import re
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPIDER = os.path.join(os.path.dirname(REPO), 'arquitechthor-spider')
+SPIDER = os.path.join(os.path.dirname(REPO), 'tech-trainer')
 CERT = 'AIF-C01'
 PAGINA = os.path.join(REPO, 'conceptos-aif-c01.html')
 RX_ABBR = re.compile(r'<abbr class="sigla[^"]*"[^>]*>(.*?)(?:<span class="sigla-exp">.*?</span>)?</abbr>', re.S)
@@ -49,7 +49,7 @@ def main():
         for t in b['temas']:
             n = nodos.get(t)
             if not n or n.get('estado') != 'publicado':
-                errores.append(f'{t}: no es una ficha publicada en Tech Spider')
+                errores.append(f'{t}: no es una ficha publicada en Tech Trainer')
                 continue
             preguntas = [p for p in cargar(os.path.join(SPIDER, 'data', 'preguntas', f'{t}.json'))
                          if CERT in p.get('certificaciones', [])]
@@ -57,7 +57,7 @@ def main():
                 errores.append(f'{t}: no tiene preguntas con {CERT}')
             total += len(preguntas)
             nombre = n.get('nombreEs') or n['nombre']
-            tarjetas.append(f'''        <a class="service-card" href="../arquitechthor-spider/temas/{t}.html">
+            tarjetas.append(f'''        <a class="service-card" href="../tech-trainer/temas/{t}.html">
           <h3>{html.escape(nombre)}</h3>
           <p class="service-resumen">{html.escape(n.get('frase', ''))}</p>
           <p class="service-cat">{len(preguntas)} preguntas de {CERT}</p>

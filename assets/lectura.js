@@ -2,7 +2,7 @@
  * "Escuchar" una guía en voz alta con la Web Speech API del navegador (speechSynthesis): gratis,
  * sin librerías y sin peticiones propias. Las voces son las del sistema o del navegador; las que no
  * son locales ("en línea", p. ej. las de Google en Chrome o las "Natural" de Edge) envían el texto
- * al servicio de quien las ofrece (ver aviso legal, privacidad). Adaptado de Tech Spider.
+ * al servicio de quien las ofrece (ver aviso legal, privacidad). Adaptado de Tech Trainer.
  *
  * Se monta solo en las guías (servicios/<id>.html): añade el botón al final de .service-head.
  * Qué se lee: el nombre del servicio, "En una frase" y, del texto (.doc), títulos, párrafos,

@@ -2,7 +2,7 @@
  * Carga compartida del catálogo (servicios, categorías y certificaciones) y utilidades comunes.
  * Las rutas se resuelven respecto a la raíz del sitio, calculada a partir de la URL de este
  * mismo script, así que funciona igual desde index.html que desde servicios/<id>.html y bajo
- * el subdirectorio de GitHub Pages (/aws-cert-study/).
+ * el subdirectorio de GitHub Pages (/aws-trainer/).
  */
 (function () {
   const RAIZ = new URL('../', document.currentScript.src);

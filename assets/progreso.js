@@ -147,7 +147,7 @@
       <section id="mi-telarana" class="aws-telarana" aria-labelledby="tela-titulo">
         <h2 id="tela-titulo">Mi telaraña de AWS</h2>
         <p>Todos los servicios por categorías, coloreados según tu progreso. Pulsa una categoría para verla de cerca
-          y un servicio para abrir su guía. <a href="https://arquitechthor.github.io/arquitechthor-spider/index.html?n=aws">Tech Spider</a>
+          y un servicio para abrir su guía. <a href="https://arquitechthor.github.io/tech-trainer/index.html?n=aws">Tech Trainer</a>
           muestra este mismo progreso dentro del mapa completo de tecnologías.</p>
         <div class="aws-telarana-lienzo">
           <div class="aws-telarana-cab"><p id="tela-resumen" aria-live="polite"></p></div>

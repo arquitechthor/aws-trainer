@@ -1,5 +1,5 @@
 /* ============================================================
-   Apuntes AWS — arquitechthor.github.io/aws-cert-study
+   AWS Trainer — arquitechthor.github.io/aws-trainer
    Paleta y componentes base copiados de kopi-web/styles.css (los
    repos son independientes). Reutiliza las variables de :root en
    vez de escribir colores a mano.
@@ -855,7 +855,7 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 .footer-links a { font-size: 13.5px; color: var(--text-muted); }
 .footer-legal { margin: 20px 0 0; font-size: 12.5px; color: var(--text-faint); line-height: 1.55; max-width: 900px; }
 .footer-legal a { color: var(--text-muted); text-decoration: underline; }
-/* Línea común de webs al final del pie (igual en kopi-web, aws-cert-study y arquitechthor.github.io) */
+/* Línea común de webs al final del pie (igual en kopi-web, aws-trainer y arquitechthor.github.io) */
 .footer-sitios {
   flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
   margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 13.5px;
@@ -875,7 +875,7 @@ footer { padding: 36px 0; border-top: 1px solid var(--border); }
 /* Cuenta Kopi (assets/cuenta.js): aviso en Mi progreso */
 .cuenta-resumen { margin: 12px 0 0; font-size: 14px; color: var(--text-muted); }
 
-/* ── Mi telaraña de AWS (progreso.html; assets/telarana.js, copiado de Tech Spider) ── */
+/* ── Mi telaraña de AWS (progreso.html; assets/telarana.js, copiado de Tech Trainer) ── */
 .aws-telarana-lienzo {
   background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, 0.06), transparent 62%), var(--bg-alt);
   border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 32px;

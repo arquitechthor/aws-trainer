@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository context
 
-`aws-cert-study` is one of the independent git repos in the `kopi/` workspace (see
+`aws-trainer` is one of the independent git repos in the `kopi/` workspace (see
 `../CLAUDE.md`). Its only (optional) runtime dependency on the shared Kopi AWS backend is saving
 study progress in the user's Kopi account (`assets/cuenta.js`, below); otherwise it is a
 static study site for AWS certifications, published with **GitHub Pages** from `main` / root
-at `https://arquitechthor.github.io/aws-cert-study/`. Every push to `main` redeploys it (no
+at `https://arquitechthor.github.io/aws-trainer/`. Every push to `main` redeploys it (no
 workflow file; Pages builds the branch directly, and `.nojekyll` makes it serve files as-is).
 
 **Read `PLAN.md` first.** It is the source of truth for phases, decisions and the next step
@@ -21,7 +21,7 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
 `kopi-web`, whose palette and base components were copied into `styles.css`).
 
 - Every page shares the same `<nav>` and closing footer line (`.footer-sitios`: Kopi Tools ·
-  Apuntes AWS · Tech Spider · Kopi Chess · Prompt Quest · Arquitechthor) as `kopi-web` and the personal site ("Inicio" first, "Arquitechthor" last, no
+  AWS Trainer · Tech Trainer · Kopi Chess · Prompt Quest · Arquitechthor) as `kopi-web` and the personal site ("Inicio" first, "Arquitechthor" last, no
   call-to-action button, active link via `aria-current` set by `assets/nav.js`): policy "Mismo
   menú y pie en las tres webs" in `../kopi-docs/politicas.md`. The catalog search also matches
   each service's `frase` (name matches are listed first).
@@ -50,15 +50,15 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
   last attempt was wrong, i.e. the review queue). `assets/preguntas.js` writes it from both the
   guides and the simulacro; a published service whose questions are all answered correctly shows
   as "Finalizado" in the catalog. It is derived in the browser, never stored in `servicios.json`.
-- **Optional Kopi account** (same as Tech Spider, whose `docs/PLAN.md` 4.5.1 is the reference):
-  `assets/cuenta.js` (copied from `../arquitechthor-spider/assets/cuenta.js`; only the `SITIO` block
+- **Optional Kopi account** (same as Tech Trainer, whose `docs/PLAN.md` 4.5.1 is the reference):
+  `assets/cuenta.js` (copied from `../tech-trainer/assets/cuenta.js`; only the `SITIO` block
   differs, keep the rest identical), `cuenta.html` (OAuth redirect URI and account page) and
   `assets/pagina-cuenta.js`. Login with Cognito's managed login page (Authorization Code + PKCE, no
-  library); backend `/study/aws-cert-study/progress` in `../../kopi/kopi-media-admin`, whose App Client
+  library); backend `/study/aws-cert-study/progress` (site id kept from the old repo name) in `../../kopi/kopi-media-admin`, whose App Client
   and authorizer are **only** for these routes. Synced keys: `apuntes-aws.progreso`,
   `apuntes-aws.simulacros` (intentos are merged on the first sync) and `apuntes-aws.cola`; whoever writes them must call
   `AwsDatos.avisarGuardado('progreso'|'simulacros'|'cola')` afterwards; `aws:sincronizado` repaints the catalog
-  and Mi progreso. Session in `kopi.estudio.sesion`, shared with Tech Spider (same origin). Every page
+  and Mi progreso. Session in `kopi.estudio.sesion`, shared with Tech Trainer (same origin). Every page
   that loads `datos.js` loads `cuenta.js` right after it (all pages do, including `aviso-legal.html` and
   `clasificacion.html`): `cuenta.js` adds the nav link to `cuenta.html` ("Guardar progreso" / "Mi
   cuenta") at the end of the "Mi estudio" submenu (the one marked `data-cuenta-destino`). Since
@@ -66,7 +66,7 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
   progreso, Cola, Guardar progreso) · Arquitechthor; there is no "Certificaciones" link. The nav stays compact (13px, smaller
   gaps, `nowrap`) between 761 and 1040px in `styles.css`. Disabled while `CONFIG.dominio`/`clientId`
   are empty.
-- **Study queue** (same as Tech Spider): `apuntes-aws.cola` (`{ id: "<ISO date-time added>" }`), helpers
+- **Study queue** (same as Tech Trainer): `apuntes-aws.cola` (`{ id: "<ISO date-time added>" }`), helpers
   `AwsDatos.leerCola/ordenCola/posicionEnCola/ponerEnCola`. `assets/cola-boton.js` (loaded right after `lectura.js` in
   every guide and the template) adds "＋ Añadir a la cola" to the "Escuchar la guía" row (shows the position once
   queued; clicking again removes it); `cola.html` + `assets/cola.js` (Mi estudio › Cola, noindex, not in the sitemap)
@@ -79,24 +79,24 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
 - `simulacro.html` + `assets/simulacro.js`: practice exam per certification (questions spread by
   domain weight, full/half/quick length with the real exam's time, flag for review, grading by
   domain, history in `localStorage` `apuntes-aws.simulacros`) and the review of failed questions
-  (`?repaso=1[&cert=]`). The simulacro also loads, **read-only**, Tech Spider questions tagged with the
+  (`?repaso=1[&cert=]`). The simulacro also loads, **read-only**, Tech Trainer questions tagged with the
   certification (`"certificaciones"` + `"dominio"`, same format) from the topics listed per certification in
-  `data/spider.json` (`raiz` is `../arquitechthor-spider/`, same origin; first used for AIF-C01's concepts):
+  `data/spider.json` (`raiz` is `../tech-trainer/`, same origin; first used for AIF-C01's concepts):
   they carry `externo`, are never written to `apuntes-aws.progreso` (so the failed-questions review never
-  brings them) and their correction links to the Tech Spider ficha. When Tech Spider tags a new topic for a
+  brings them) and their correction links to the Tech Trainer ficha. When Tech Trainer tags a new topic for a
   certification, add it to `data/spider.json`. Locally, serving only this repo, those fetches fail and the
-  simulacro just has fewer questions; to test them, serve the parent folder and open `/aws-cert-study/`.
-  `conceptos-aif-c01.html` ("Conceptos › AIF-C01" in the nav) lists those Tech Spider fichas in the blocks of
+  simulacro just has fewer questions; to test them, serve the parent folder and open `/aws-trainer/`.
+  `conceptos-aif-c01.html` ("Conceptos › AIF-C01" in the nav) lists those Tech Trainer fichas in the blocks of
   `guias` in `data/spider.json`, with each ficha's name, `frase` and AIF-C01 question count taken from
-  `../arquitechthor-spider`: never edit the cards by hand, run `python scripts/generar_conceptos.py --escribir`
-  after changing `data/spider.json` or when Tech Spider publishes, renames or tags a topic (it fails if a
+  `../tech-trainer`: never edit the cards by hand, run `python scripts/generar_conceptos.py --escribir`
+  after changing `data/spider.json` or when Tech Trainer publishes, renames or tags a topic (it fails if a
   topic is unpublished, untagged, or missing from either list, and marks the acronyms of the page).
   `progreso.html` + `assets/progreso.js`: "Mi progreso" summary (noindex),
   including **Mi telaraña de AWS** (`#mi-telarana`, `?cat=<categoria>`): every published service by
-  category drawn with `assets/telarana.js` (`AwsTelarana`, a **copy** of Tech Spider's drawer: fix the
-  drawing in both repos) and colored by progress. Tech Spider (same origin) has the 177 services as
+  category drawn with `assets/telarana.js` (`AwsTelarana`, a **copy** of Tech Trainer's drawer: fix the
+  drawing in both repos) and colored by progress. Tech Trainer (same origin) has the 177 services as
   `externo` nodes and reads `apuntes-aws.progreso` read-only: after publishing a service or changing a
-  category, run `python scripts/importar_aws.py` in `../arquitechthor-spider`.
+  category, run `python scripts/importar_aws.py` in `../tech-trainer`.
   Exam length and duration come from `examen` in `certificaciones.json`.
 - Games, grouped in the nav under a "Juegos" dropdown (`.nav-menu`, opened by `assets/nav.js`):
   - `memoria.html` + `assets/memoria.js`: memory game; two service cards match when they share the
@@ -126,7 +126,7 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
     missing from `siglas.json`, and the size limits `TOPES` that guarantee the PDF fits one page; if you
     change the PDF layout, re-test a scenario at every limit); write texts with
     bare acronyms (tooltips at render time) and check new layouts in a browser so no arrow crosses a node.
-- `assets/lectura.js` (copied from Tech Spider, adapted): "🔊 Escuchar la guía" button appended to
+- `assets/lectura.js` (copied from Tech Trainer, adapted): "🔊 Escuchar la guía" button appended to
   `.service-head` of every guide; reads the guide aloud with the browser's Web Speech API (no library,
   no requests of our own), skipping `<pre>`, the NotebookLM audio, "Preguntas de práctica", "Fuentes"
   and `[data-sin-lectura]`. Acronyms are spelled out unless listed in `LEER` in
@@ -139,7 +139,7 @@ Plain HTML/CSS/JS, **no framework, no build, no package.json** (same approach as
   `plantillas/servicio.html` (same folder depth, so the `../` paths keep working).
 - `assets/datos.js`: shared loader (`window.AwsDatos`). It resolves every path against the
   site root derived from its own `<script src>`, so pages work at any depth and under the
-  `/aws-cert-study/` subpath. **Always use relative paths**, never `/data/...`.
+  `/aws-trainer/` subpath. **Always use relative paths**, never `/data/...`.
 - `assets/quiz.js`: renders `<div class="quiz" data-quiz="<id>">` from
   `data/preguntas/<id>.json` with `preguntas.js`, and its "Exportar a Noria" button downloads the questions as one
   Noria topic (`{version: 1, temas: [{nombre, descripcion, preguntas}]}`, format in
@@ -228,7 +228,7 @@ ones with `tipo: "AUDIO"`.
    - Add `"audio": true` to the service in `data/servicios.json`. Add the service to the list of Kopi
      audios in "Stack and layout" above and in `PLAN.md` ("Audios desde Kopi"). Run
      `python scripts/generar_sitemap.py`.
-   - Run `python scripts/importar_aws.py` in `../arquitechthor-spider` (Tech Spider shows the 🎧 badge) and
+   - Run `python scripts/importar_aws.py` in `../tech-trainer` (Tech Trainer shows the 🎧 badge) and
      commit it there too.
 3. For any other `tipo`, there is no pattern yet (`audio-kopi.js` only handles audio). Propose how to embed
    it, or ask where and how. Once agreed, document the new pattern in this section.

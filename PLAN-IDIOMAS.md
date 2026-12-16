@@ -1,6 +1,6 @@
-# Plan: Apuntes AWS en inglés e italiano
+# Plan: AWS Trainer en inglés e italiano
 
-Petición del usuario (2026-11-16): que Apuntes AWS esté también en **inglés** y en **italiano**, con
+Petición del usuario (2026-11-16): que AWS Trainer esté también en **inglés** y en **italiano**, con
 las guías de los servicios traducidas y con voces en esos idiomas. El **español sigue siendo el
 idioma por defecto**: las URL actuales no cambian y son la versión de referencia.
 
@@ -8,7 +8,7 @@ Este documento es el plan de esa línea de trabajo. `PLAN.md` sigue siendo la fu
 proyecto y enlaza aquí. Al terminar cada sesión de esta línea, marca aquí las tareas y anota la
 sesión en el "Registro de sesiones" de `PLAN.md`.
 
-El plan es paralelo al de Tech Spider (`../arquitechthor-spider/docs/PLAN-IDIOMAS.md`): las piezas
+El plan es paralelo al de Tech Trainer (`../tech-trainer/docs/PLAN-IDIOMAS.md`): las piezas
 compartidas (`lectura.js`, `audio-kopi.js`, `cuenta.js`, `telarana.js`, menú y pie) se cambian igual
 en los dos repos.
 
@@ -49,7 +49,7 @@ en los dos repos.
 | I5 | ¿Quién revisa las traducciones? | Las hace Claude desde el español. El usuario revisa el inglés por muestreo. Para el italiano, si el usuario no lo lee con soltura, Claude hace una segunda pasada de revisión (retrotraducción al español y comparación) antes de publicar. |
 | I6 | ¿Qué voz se prefiere en cada idioma para "Escuchar la guía"? | Como en español: las de **Google primero** (aunque sean en línea), luego las locales. En inglés, `en-GB` antes que `en-US`; en italiano, `it-IT`. El usuario puede cambiarla en la barra y se recuerda por idioma. |
 | I7 | ¿Hay resumen en audio en cada idioma? | Sí, uno por idioma, generado por el usuario con NotebookLM a partir de la guía traducida y subido a Kopi Conocimiento. Si un idioma aún no tiene el suyo, **no se muestra ningún audio** en esa versión (no se ofrece el español). El de S3, que es un fichero local, se queda solo en español hasta que haya uno en Kopi. |
-| I8 | ¿Cómo se llama la web en cada idioma? | **"AWS Study Notes"** en inglés y **"Appunti AWS"** en italiano (traducción directa de "Apuntes AWS"). La URL (`/aws-cert-study/`) no cambia. El pie de las otras webs sigue diciendo "Apuntes AWS". |
+| I8 | ¿Cómo se llama la web en cada idioma? | **"AWS Study Notes"** en inglés y **"Appunti AWS"** en italiano (traducción directa de "AWS Trainer"). La URL (`/aws-trainer/`) no cambia. El pie de las otras webs sigue diciendo "AWS Trainer". |
 
 ---
 
@@ -100,7 +100,7 @@ en los dos repos.
   mismos ids, el mismo tipo, el mismo número de opciones y la misma respuesta correcta** (también en
   `ordenar` y `emparejar`). Así el progreso (`apuntes-aws.progreso`), la cola de falladas y el historial
   de simulacros son los mismos en los tres idiomas.
-- Tech Spider (`scripts/importar_aws.py`) lee esas traducciones para su rama AWS en cada idioma.
+- Tech Trainer (`scripts/importar_aws.py`) lee esas traducciones para su rama AWS en cada idioma.
 
 ### 3.4 Guías
 
@@ -142,7 +142,7 @@ en los dos repos.
 ### 3.7 Menú, pie, cuenta y aviso legal
 
 - El menú (incluido el desplegable "Juegos") y el pie se traducen en `en/` e `it/`. El selector de
-  idioma solo existe aquí y en Tech Spider: hay que anotarlo en la política "Mismo menú y pie" de
+  idioma solo existe aquí y en Tech Trainer: hay que anotarlo en la política "Mismo menú y pie" de
   `../kopi-docs/politicas.md`.
 - `cuenta.html` en los tres idiomas. Comprobar si la página de inicio de sesión gestionada de Cognito
   acepta el parámetro de idioma (`lang=en|it|es`) y pasarlo. La URI de redirección sigue siendo la
@@ -167,7 +167,7 @@ en los dos repos.
 - Textos de la barra desde `textos.js`. Si no hay voz del idioma, el botón lo dice ("No English voice
   in this browser") con un enlace de ayuda para instalar voces (Windows: Configuración › Hora e idioma
   › Voz; Android: Speech Services de Google).
-- `lectura.js` viene de Tech Spider: el cambio se hace igual en los dos repos.
+- `lectura.js` viene de Tech Trainer: el cambio se hace igual en los dos repos.
 - Fuera de alcance: cambiar de voz a mitad de frase para los nombres en inglés dentro del texto en
   español o en italiano.
 
@@ -180,9 +180,9 @@ en los dos repos.
   recurso de Kopi **en su idioma**. `audio-kopi.js` no cambia salvo sus textos.
 - El flujo "Embedding a Kopi resource" de `CLAUDE.md` se amplía con el idioma: el usuario genera el
   resumen en NotebookLM con la guía traducida como fuente y el idioma de salida puesto, lo sube a un
-  tema de Kopi Conocimiento por idioma (p. ej. "Apuntes AWS (EN)") y da el id y el idioma. Antes de
+  tema de Kopi Conocimiento por idioma (p. ej. "AWS Trainer (EN)") y da el id y el idioma. Antes de
   enlazarlo: `curl` al recurso público, `tipo` debe ser `AUDIO` y el título debe coincidir con el
-  servicio y el idioma; si no, se para y se pregunta. Después, `importar_aws.py` en Tech Spider.
+  servicio y el idioma; si no, se para y se pregunta. Después, `importar_aws.py` en Tech Trainer.
 
 ---
 
@@ -239,7 +239,7 @@ Las de `CLAUDE.md` valen en los tres idiomas, con estos ajustes:
   vez (paso añadido al flujo "Filling in a service" de `CLAUDE.md`).
 
 ### Fase 4: voces
-- [ ] **4.1** `lectura.js` multiidioma (4.1), en este repo y en Tech Spider.
+- [ ] **4.1** `lectura.js` multiidioma (4.1), en este repo y en Tech Trainer.
 - [ ] **4.2** `"audio"` como lista de idiomas, filtro y 🎧 por idioma (4.2); `importar_aws.py` de Tech
   Spider adaptado.
 - [ ] **4.3** Audios en inglés e italiano de CodeArtifact y Bedrock (y S3 desde Kopi), cuando el
